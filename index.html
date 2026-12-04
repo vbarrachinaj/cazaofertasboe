@@ -143,8 +143,11 @@
 
         <!-- Menú Desktop (xl) -->
         <nav class="hidden xl:flex items-center space-x-1 text-xs font-semibold text-slate-600">
-          <a href="#mapa-radar" class="px-3 py-1.5 rounded-xl hover:text-emerald-700 hover:bg-slate-100 transition">🎯 Radar en Mapa</a>
-          <a href="#fases" class="px-3 py-1.5 rounded-xl hover:text-emerald-700 hover:bg-slate-100 transition">🚀 6 Pasos para Entrar</a>
+          <a href="#mapa-radar" onclick="cambiarModoRadar('subastas')" class="px-3 py-1.5 rounded-xl hover:text-emerald-700 hover:bg-slate-100 transition">🎯 Radar Subastas</a>
+          <a href="#categorias" onclick="cambiarModoRadar('empleos')" class="px-3 py-1.5 rounded-xl hover:text-emerald-700 hover:bg-slate-100 transition flex items-center gap-1">
+            <span>💼 Oposiciones</span>
+          </a>
+          <a href="#fases" class="px-3 py-1.5 rounded-xl hover:text-emerald-700 hover:bg-slate-100 transition">🚀 6 Pasos</a>
           <a href="#calculadora" class="px-3 py-1.5 rounded-xl hover:text-emerald-700 hover:bg-slate-100 transition">🧮 Calculadora Real</a>
           <a href="#riesgos" class="px-3 py-1.5 rounded-xl hover:text-emerald-700 hover:bg-slate-100 transition">🛡️ Cargas y Riesgos</a>
           <a href="#estrategias" class="px-3 py-1.5 rounded-xl hover:text-emerald-700 hover:bg-slate-100 transition">💡 5 Estrategias</a>
@@ -211,8 +214,11 @@
     <!-- Menú Desplegable Móvil -->
     <div id="mobile-menu-drawer" class="hidden xl:hidden bg-slate-900 text-slate-200 border-t border-slate-800 px-4 py-4 space-y-3 shadow-xl">
       <div class="grid grid-cols-2 gap-2 text-xs font-medium">
-        <a href="#mapa-radar" onclick="toggleMenuMovil()" class="p-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-emerald-400 font-bold flex items-center gap-2">
-          <span>🎯</span> Radar en Mapa
+        <a href="#mapa-radar" onclick="toggleMenuMovil(); cambiarModoRadar('subastas');" class="p-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-emerald-400 font-bold flex items-center gap-2">
+          <span>🎯</span> Radar Subastas
+        </a>
+        <a href="#categorias" onclick="toggleMenuMovil(); cambiarModoRadar('empleos');" class="p-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-amber-400 font-bold flex items-center gap-2">
+          <span>💼</span> Empleo y Oposiciones
         </a>
         <a href="#fases" onclick="toggleMenuMovil()" class="p-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 flex items-center gap-2">
           <span>🚀</span> 6 Pasos para Entrar
@@ -314,52 +320,97 @@
     </section>
 
   <!-- ========================================================================= -->
-  <!-- 3. BARRA DE CATEGORÍAS (6 CATEGORÍAS FILTRABLES CON SWIPE TÁCTIL) -->
+  <!-- 3. BARRA DE MODO (SUBASTAS vs EMPLEO/OPOSICIONES) + CATEGORÍAS -->
   <!-- ========================================================================= -->
   <section id="categorias" class="bg-slate-900 border-b border-slate-800 py-3 px-3 sm:px-6 sticky top-16 z-30 shadow-md">
-    <div class="max-w-7xl mx-auto flex items-center gap-2 overflow-x-auto no-scrollbar py-1">
-      <button onclick="filtrarCategoria('todas')" id="btn-cat-todas" 
-              class="cat-pill active flex items-center gap-1.5 text-xs font-bold px-3.5 py-1.5 rounded-xl bg-emerald-500 text-slate-900 border border-emerald-400 transition-all whitespace-nowrap shadow-sm">
-        <i class="fa-solid fa-layer-group text-[11px]"></i>
-        <span>Todas (<span id="count-todas">0</span>)</span>
-      </button>
+    <div class="max-w-7xl mx-auto space-y-2.5">
+      <!-- Selector principal de Radar -->
+      <div class="flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-slate-800/80">
+        <div class="inline-flex bg-slate-950 p-1 rounded-xl border border-slate-800">
+          <button type="button" id="btn-modo-subastas" onclick="cambiarModoRadar('subastas')"
+                  class="px-3.5 py-1.5 rounded-lg text-xs font-extrabold bg-emerald-500 text-slate-950 shadow-xs transition-all flex items-center gap-1.5">
+            <span>🏠 Subastas BOE</span>
+          </button>
+          <button type="button" id="btn-modo-empleos" onclick="cambiarModoRadar('empleos')"
+                  class="px-3.5 py-1.5 rounded-lg text-xs font-bold text-slate-300 hover:text-white transition-all flex items-center gap-1.5">
+            <span>💼 Empleo y Oposiciones</span>
+            <span id="count-empleos-total" class="px-1.5 py-0.2 rounded-full text-[10px] bg-amber-500 text-slate-950 font-black">0</span>
+          </button>
+        </div>
+        <span id="radar-mode-hint" class="text-[11px] text-slate-400 hidden sm:inline">
+          Subastas judiciales y administrativas verificadas en mapa
+        </span>
+      </div>
 
-      <button onclick="filtrarCategoria('vivienda')" id="btn-cat-vivienda" 
-              class="cat-pill flex items-center gap-1.5 text-xs font-semibold px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 border border-slate-700 transition-all whitespace-nowrap">
-        <i class="fa-solid fa-house text-emerald-400 text-[11px]"></i>
-        <span>🏠 Viviendas (<span id="count-vivienda">0</span>)</span>
-      </button>
+      <!-- Categorías de Subastas -->
+      <div id="filtros-cat-subastas" class="flex items-center gap-2 overflow-x-auto no-scrollbar py-0.5">
+        <button onclick="filtrarCategoria('todas')" id="btn-cat-todas" 
+                class="cat-pill active flex items-center gap-1.5 text-xs font-bold px-3.5 py-1.5 rounded-xl bg-emerald-500 text-slate-900 border border-emerald-400 transition-all whitespace-nowrap shadow-sm">
+          <i class="fa-solid fa-layer-group text-[11px]"></i>
+          <span>Todas (<span id="count-todas">0</span>)</span>
+        </button>
 
-      <button onclick="filtrarCategoria('garaje')" id="btn-cat-garaje" 
-              class="cat-pill flex items-center gap-1.5 text-xs font-semibold px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 border border-slate-700 transition-all whitespace-nowrap">
-        <i class="fa-solid fa-warehouse text-amber-400 text-[11px]"></i>
-        <span>🚗 Garajes y Trasteros (<span id="count-garaje">0</span>)</span>
-      </button>
+        <button onclick="filtrarCategoria('vivienda')" id="btn-cat-vivienda" 
+                class="cat-pill flex items-center gap-1.5 text-xs font-semibold px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 border border-slate-700 transition-all whitespace-nowrap">
+          <i class="fa-solid fa-house text-emerald-400 text-[11px]"></i>
+          <span>🏠 Viviendas (<span id="count-vivienda">0</span>)</span>
+        </button>
 
-      <button onclick="filtrarCategoria('local')" id="btn-cat-local" 
-              class="cat-pill flex items-center gap-1.5 text-xs font-semibold px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 border border-slate-700 transition-all whitespace-nowrap">
-        <i class="fa-solid fa-building text-blue-400 text-[11px]"></i>
-        <span>🏢 Locales y Naves (<span id="count-local">0</span>)</span>
-      </button>
+        <button onclick="filtrarCategoria('garaje')" id="btn-cat-garaje" 
+                class="cat-pill flex items-center gap-1.5 text-xs font-semibold px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 border border-slate-700 transition-all whitespace-nowrap">
+          <i class="fa-solid fa-warehouse text-amber-400 text-[11px]"></i>
+          <span>🚗 Garajes y Trasteros (<span id="count-garaje">0</span>)</span>
+        </button>
 
-      <button onclick="filtrarCategoria('suelo')" id="btn-cat-suelo" 
-              class="cat-pill flex items-center gap-1.5 text-xs font-semibold px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 border border-slate-700 transition-all whitespace-nowrap">
-        <i class="fa-solid fa-tree text-green-400 text-[11px]"></i>
-        <span>🌾 Suelos y Rústicas (<span id="count-suelo">0</span>)</span>
-      </button>
+        <button onclick="filtrarCategoria('local')" id="btn-cat-local" 
+                class="cat-pill flex items-center gap-1.5 text-xs font-semibold px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 border border-slate-700 transition-all whitespace-nowrap">
+          <i class="fa-solid fa-building text-blue-400 text-[11px]"></i>
+          <span>🏢 Locales y Naves (<span id="count-local">0</span>)</span>
+        </button>
 
-      <button onclick="filtrarCategoria('vehiculo')" id="btn-cat-vehiculo" 
-              class="cat-pill flex items-center gap-1.5 text-xs font-semibold px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 border border-slate-700 transition-all whitespace-nowrap">
-        <i class="fa-solid fa-truck text-purple-400 text-[11px]"></i>
-        <span>🚙 Vehículos (<span id="count-vehiculo">0</span>)</span>
-      </button>
+        <button onclick="filtrarCategoria('suelo')" id="btn-cat-suelo" 
+                class="cat-pill flex items-center gap-1.5 text-xs font-semibold px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 border border-slate-700 transition-all whitespace-nowrap">
+          <i class="fa-solid fa-tree text-green-400 text-[11px]"></i>
+          <span>🌾 Suelos y Rústicas (<span id="count-suelo">0</span>)</span>
+        </button>
+
+        <button onclick="filtrarCategoria('vehiculo')" id="btn-cat-vehiculo" 
+                class="cat-pill flex items-center gap-1.5 text-xs font-semibold px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 border border-slate-700 transition-all whitespace-nowrap">
+          <i class="fa-solid fa-truck text-purple-400 text-[11px]"></i>
+          <span>🚙 Vehículos (<span id="count-vehiculo">0</span>)</span>
+        </button>
+      </div>
+
+      <!-- Categorías de Empleo y Oposiciones -->
+      <div id="filtros-cat-empleos" class="hidden flex items-center gap-2 overflow-x-auto no-scrollbar py-0.5">
+        <button onclick="filtrarAmbitoEmpleo('todos')" id="btn-emp-todos"
+                class="emp-pill flex items-center gap-1.5 text-xs font-bold px-3.5 py-1.5 rounded-xl bg-amber-500 text-slate-950 border border-amber-400 transition-all whitespace-nowrap shadow-sm">
+          <span>🌐 Todos (<span id="count-emp-todos">0</span>)</span>
+        </button>
+        <button onclick="filtrarAmbitoEmpleo('Estatal')" id="btn-emp-Estatal"
+                class="emp-pill flex items-center gap-1.5 text-xs font-semibold px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 border border-slate-700 transition-all whitespace-nowrap">
+          <span>🏛️ Estatal (<span id="count-emp-Estatal">0</span>)</span>
+        </button>
+        <button onclick="filtrarAmbitoEmpleo('Autonómico')" id="btn-emp-Autonómico"
+                class="emp-pill flex items-center gap-1.5 text-xs font-semibold px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 border border-slate-700 transition-all whitespace-nowrap">
+          <span>🗺️ Autonómico (<span id="count-emp-Autonómico">0</span>)</span>
+        </button>
+        <button onclick="filtrarAmbitoEmpleo('Local')" id="btn-emp-Local"
+                class="emp-pill flex items-center gap-1.5 text-xs font-semibold px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 border border-slate-700 transition-all whitespace-nowrap">
+          <span>🏙️ Ayuntamientos / Local (<span id="count-emp-Local">0</span>)</span>
+        </button>
+        <button onclick="filtrarAmbitoEmpleo('Universidades')" id="btn-emp-Universidades"
+                class="emp-pill flex items-center gap-1.5 text-xs font-semibold px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 border border-slate-700 transition-all whitespace-nowrap">
+          <span>🎓 Universidades (<span id="count-emp-Universidades">0</span>)</span>
+        </button>
+      </div>
     </div>
   </section>
 
   <!-- ========================================================================= -->
   <!-- 4. BARRA DE ESTADÍSTICAS EN VIVO RESPONSIVE -->
   <!-- ========================================================================= -->
-  <section class="bg-white border-b border-caza-borde py-2.5 px-3 sm:px-6">
+  <section id="stats-subastas" class="bg-white border-b border-caza-borde py-2.5 px-3 sm:px-6">
     <div class="max-w-7xl mx-auto grid grid-cols-2 md:grid-cols-4 gap-2.5 sm:gap-4 text-center">
       <div class="bg-slate-50 p-2 sm:p-2.5 rounded-xl border border-slate-100">
         <div class="text-[9px] sm:text-[10px] uppercase font-bold text-slate-400 tracking-wider">Oportunidades en Mapa</div>
@@ -460,6 +511,67 @@
     </div>
   </section>
 
+  <!-- ========================================================================= -->
+  <!-- 5B. RADAR EMPLEO Y OPOSICIONES (OCULTO POR DEFECTO HASTA CAMBIAR DE MODO) -->
+  <!-- ========================================================================= -->
+  <section id="seccion-empleos" class="hidden border-b border-caza-borde bg-slate-50/70 py-5 sm:py-8">
+    <div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 space-y-5">
+
+      <!-- Estadísticas Empleo en vivo -->
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-2.5 sm:gap-4 text-center">
+        <div class="bg-white p-3 rounded-2xl border border-slate-200 shadow-2xs">
+          <div class="text-[10px] uppercase font-bold text-slate-400 tracking-wider">Convocatorias Activas</div>
+          <div id="stat-emp-total" class="text-base sm:text-xl font-black text-caza-pizarra">0</div>
+        </div>
+        <div class="bg-white p-3 rounded-2xl border border-slate-200 shadow-2xs">
+          <div class="text-[10px] uppercase font-bold text-slate-400 tracking-wider">Plazas Detectadas</div>
+          <div id="stat-emp-plazas" class="text-base sm:text-xl font-black text-emerald-600">0</div>
+        </div>
+        <div class="bg-white p-3 rounded-2xl border border-slate-200 shadow-2xs">
+          <div class="text-[10px] uppercase font-bold text-slate-400 tracking-wider">Ámbito Local / Ayto.</div>
+          <div id="stat-emp-local" class="text-base sm:text-xl font-black text-caza-pizarra">0</div>
+        </div>
+        <div class="bg-white p-3 rounded-2xl border border-slate-200 shadow-2xs">
+          <div class="text-[10px] uppercase font-bold text-slate-400 tracking-wider">Sin Requisitos / C2</div>
+          <div id="stat-emp-accesibles" class="text-base sm:text-xl font-black text-amber-600">0</div>
+        </div>
+      </div>
+
+      <!-- Barra de búsqueda y filtros específicos de Empleo -->
+      <div class="bg-white p-3.5 sm:p-4 rounded-2xl border border-slate-200 shadow-xs grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5">
+        <div class="relative lg:col-span-2">
+          <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-xs"></i>
+          <input type="text" id="emp-busqueda" oninput="aplicarFiltrosEmpleo()"
+                 placeholder="Buscar por puesto, ayuntamiento, provincia, cuerpo..."
+                 class="w-full bg-slate-50 border border-slate-200 rounded-xl pl-9 pr-3 py-2.5 text-xs focus:bg-white focus:outline-none focus:border-emerald-500 transition">
+        </div>
+        <select id="emp-filtro-tipo" onchange="aplicarFiltrosEmpleo()"
+                class="bg-slate-50 border border-slate-200 rounded-xl px-3 py-2.5 text-xs text-slate-700 focus:outline-none focus:border-emerald-500">
+          <option value="todos">Acceso: Todos</option>
+          <option value="Oposición">Oposición</option>
+          <option value="Concurso-Oposición">Concurso-Oposición</option>
+          <option value="Bolsa de Empleo">Bolsa de Empleo</option>
+          <option value="Concurso">Concurso</option>
+          <option value="Empleo Público">Empleo Público</option>
+        </select>
+        <select id="emp-filtro-grupo" onchange="aplicarFiltrosEmpleo()"
+                class="bg-slate-50 border border-slate-200 rounded-xl px-3 py-2.5 text-xs text-slate-700 focus:outline-none focus:border-emerald-500">
+          <option value="todos">Titulación: Todas</option>
+          <option value="AP / Sin requisitos">Sin requisitos / AP</option>
+          <option value="C2">C2 (ESO / Graduado)</option>
+          <option value="C1">C1 (Bachiller / FP)</option>
+          <option value="A2">A2 (Grado / Diplomatura)</option>
+          <option value="A1">A1 (Grado / Licenciatura)</option>
+          <option value="Varios">Varios / A consultar</option>
+        </select>
+      </div>
+
+      <!-- Grid de Tarjetas de Empleo y Oposiciones -->
+      <div id="lista-empleos" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3.5 sm:gap-4">
+        <!-- Renderizado dinámico desde empleos_publicos -->
+      </div>
+    </div>
+  </section>
 
 <!-- SECCIÓN FASES -->
 
@@ -2024,8 +2136,272 @@
     document.addEventListener('DOMContentLoaded', () => {
       initMap();
       cargarDatosSubastas();
+      cargarDatosEmpleos();
       actualizarEstadoSuscripcion(suscripcionActiva);
     });
+
+    // --- 7. MÓDULO EMPLEO Y OPOSICIONES (SUPABASE empleos_publicos + empleos_vip) ---
+    let todosLosEmpleos = [];
+    let empleosFiltrados = [];
+    let ambitoEmpleoActivo = 'todos';
+    let modoRadarActual = 'subastas';
+
+    window.cambiarModoRadar = function(modo) {
+      modoRadarActual = modo === 'empleos' ? 'empleos' : 'subastas';
+      const btnSub = document.getElementById('btn-modo-subastas');
+      const btnEmp = document.getElementById('btn-modo-empleos');
+      const catSub = document.getElementById('filtros-cat-subastas');
+      const catEmp = document.getElementById('filtros-cat-empleos');
+      const statsSub = document.getElementById('stats-subastas');
+      const secSub = document.getElementById('mapa-radar');
+      const secEmp = document.getElementById('seccion-empleos');
+      const hint = document.getElementById('radar-mode-hint');
+
+      if (modoRadarActual === 'empleos') {
+        btnEmp.className = 'px-3.5 py-1.5 rounded-lg text-xs font-extrabold bg-amber-500 text-slate-950 shadow-xs transition-all flex items-center gap-1.5';
+        btnSub.className = 'px-3.5 py-1.5 rounded-lg text-xs font-bold text-slate-300 hover:text-white transition-all flex items-center gap-1.5';
+        catSub?.classList.add('hidden');
+        catEmp?.classList.remove('hidden');
+        statsSub?.classList.add('hidden');
+        secSub?.classList.add('hidden');
+        secEmp?.classList.remove('hidden');
+        if (hint) hint.textContent = 'Oposiciones, bolsas de empleo y plazas públicas del BOE diario';
+      } else {
+        btnSub.className = 'px-3.5 py-1.5 rounded-lg text-xs font-extrabold bg-emerald-500 text-slate-950 shadow-xs transition-all flex items-center gap-1.5';
+        btnEmp.className = 'px-3.5 py-1.5 rounded-lg text-xs font-bold text-slate-300 hover:text-white transition-all flex items-center gap-1.5';
+        catEmp?.classList.add('hidden');
+        catSub?.classList.remove('hidden');
+        statsSub?.classList.remove('hidden');
+        secSub?.classList.remove('hidden');
+        secEmp?.classList.add('hidden');
+        if (hint) hint.textContent = 'Subastas judiciales y administrativas verificadas en mapa';
+        if (window.cazaMap) {
+          setTimeout(() => window.cazaMap.invalidateSize(), 150);
+        }
+      }
+    };
+
+    async function cargarDatosEmpleos() {
+      let datos = [];
+      try {
+        if (supabaseClient) {
+          const { data, error } = await supabaseClient
+            .from('empleos_publicos')
+            .select('*')
+            .order('fecha_publicacion', { ascending: false })
+            .limit(300);
+          if (!error && data) {
+            datos = data;
+          }
+        }
+      } catch (err) {
+        console.warn('No se pudieron cargar empleos_publicos:', err);
+      }
+
+      todosLosEmpleos = datos;
+      actualizarContadoresEmpleo();
+      aplicarFiltrosEmpleo();
+    }
+
+    function actualizarContadoresEmpleo() {
+      const counts = { todos: todosLosEmpleos.length, Estatal: 0, 'Autonómico': 0, Local: 0, Universidades: 0 };
+      let plazas = 0;
+      let accesibles = 0;
+
+      todosLosEmpleos.forEach(e => {
+        if (counts[e.ambito] !== undefined) counts[e.ambito]++;
+        if (e.num_plazas) plazas += Number(e.num_plazas);
+        if (e.grupo_titulacion === 'C2' || e.grupo_titulacion === 'AP / Sin requisitos') accesibles++;
+      });
+
+      const elTotal = document.getElementById('count-empleos-total');
+      if (elTotal) elTotal.textContent = counts.todos;
+      const elTodos = document.getElementById('count-emp-todos');
+      if (elTodos) elTodos.textContent = counts.todos;
+      ['Estatal', 'Autonómico', 'Local', 'Universidades'].forEach(amb => {
+        const el = document.getElementById(`count-emp-${amb}`);
+        if (el) el.textContent = counts[amb] || 0;
+      });
+
+      const sTotal = document.getElementById('stat-emp-total');
+      const sPlazas = document.getElementById('stat-emp-plazas');
+      const sLocal = document.getElementById('stat-emp-local');
+      const sAcc = document.getElementById('stat-emp-accesibles');
+      if (sTotal) sTotal.textContent = counts.todos;
+      if (sPlazas) sPlazas.textContent = plazas > 0 ? plazas.toLocaleString('es-ES') : 'Consultar';
+      if (sLocal) sLocal.textContent = counts.Local;
+      if (sAcc) sAcc.textContent = accesibles;
+    }
+
+    window.filtrarAmbitoEmpleo = function(ambito) {
+      ambitoEmpleoActivo = ambito;
+      document.querySelectorAll('.emp-pill').forEach(btn => {
+        btn.className = 'emp-pill flex items-center gap-1.5 text-xs font-semibold px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 border border-slate-700 transition-all whitespace-nowrap';
+      });
+      const activeBtn = document.getElementById(`btn-emp-${ambito}`);
+      if (activeBtn) {
+        activeBtn.className = 'emp-pill flex items-center gap-1.5 text-xs font-bold px-3.5 py-1.5 rounded-xl bg-amber-500 text-slate-950 border border-amber-400 transition-all whitespace-nowrap shadow-sm';
+      }
+      aplicarFiltrosEmpleo();
+    };
+
+    window.aplicarFiltrosEmpleo = function() {
+      const texto = (document.getElementById('emp-busqueda')?.value || '').toLowerCase().trim();
+      const tipo = document.getElementById('emp-filtro-tipo')?.value || 'todos';
+      const grupo = document.getElementById('emp-filtro-grupo')?.value || 'todos';
+
+      empleosFiltrados = todosLosEmpleos.filter(e => {
+        if (ambitoEmpleoActivo !== 'todos' && e.ambito !== ambitoEmpleoActivo) return false;
+        if (tipo !== 'todos' && e.tipo_acceso !== tipo) return false;
+        if (grupo !== 'todos' && e.grupo_titulacion !== grupo) return false;
+        if (texto) {
+          const contenido = `${e.titulo} ${e.organismo} ${e.provincia} ${e.localidad || ''} ${e.referencia_boe}`.toLowerCase();
+          if (!contenido.includes(texto)) return false;
+        }
+        return true;
+      });
+
+      renderizarListaEmpleos();
+    };
+
+    function renderizarListaEmpleos() {
+      const contenedor = document.getElementById('lista-empleos');
+      if (!contenedor) return;
+
+      if (empleosFiltrados.length === 0) {
+        contenedor.innerHTML = `
+          <div class="col-span-full bg-white rounded-2xl border border-slate-200 p-8 text-center">
+            <i class="fa-solid fa-briefcase text-slate-300 text-3xl mb-3"></i>
+            <p class="text-sm font-bold text-slate-700">No hay convocatorias disponibles con esos filtros</p>
+            <p class="text-xs text-slate-500 mt-1">El servicio sincroniza diariamente nuevas plazas y oposiciones oficiales del BOE.</p>
+          </div>
+        `;
+        return;
+      }
+
+      contenedor.innerHTML = empleosFiltrados.map(e => {
+        const fechaPub = e.fecha_publicacion ? new Date(e.fecha_publicacion).toLocaleDateString('es-ES') : 'Reciente';
+        const plazasBadge = e.num_plazas
+          ? `<span class="px-2 py-0.5 rounded-md bg-emerald-100 text-emerald-800 text-[10px] font-extrabold">${e.num_plazas} plaza${e.num_plazas > 1 ? 's' : ''}</span>`
+          : `<span class="px-2 py-0.5 rounded-md bg-slate-100 text-slate-700 text-[10px] font-bold">Plazas según bases</span>`;
+
+        return `
+          <div class="bg-white rounded-2xl border border-slate-200 hover:border-emerald-500 p-4 shadow-2xs hover:shadow-md transition flex flex-col justify-between gap-3">
+            <div>
+              <div class="flex flex-wrap items-center justify-between gap-1.5 mb-2">
+                <span class="px-2 py-0.5 rounded-md bg-slate-900 text-amber-400 text-[10px] font-bold">${e.ambito || 'Estatal'}</span>
+                <div class="flex items-center gap-1">
+                  ${plazasBadge}
+                  <span class="px-2 py-0.5 rounded-md bg-sky-50 text-sky-800 text-[10px] font-bold border border-sky-200">${e.grupo_titulacion || 'Varios'}</span>
+                </div>
+              </div>
+              <h4 class="text-xs sm:text-sm font-black text-caza-pizarra leading-snug line-clamp-3 mb-2">${e.titulo}</h4>
+              <div class="text-[11px] text-slate-600 space-y-1">
+                <div class="flex items-center gap-1.5">
+                  <i class="fa-solid fa-landmark text-emerald-600 w-3.5 text-center"></i>
+                  <span class="truncate">${e.organismo}</span>
+                </div>
+                <div class="flex items-center gap-1.5">
+                  <i class="fa-solid fa-location-dot text-amber-500 w-3.5 text-center"></i>
+                  <span>${e.localidad ? e.localidad + ' (' + e.provincia + ')' : e.provincia}</span>
+                </div>
+              </div>
+            </div>
+            <div class="pt-2.5 border-t border-slate-100 flex items-center justify-between gap-2">
+              <span class="text-[10px] text-slate-400 font-semibold">BOE ${fechaPub}</span>
+              <button type="button" onclick="abrirModalEmpleo('${e.id}')"
+                      class="py-1.5 px-3 rounded-xl bg-caza-pizarra hover:bg-slate-800 text-white text-[11px] font-bold transition flex items-center gap-1.5">
+                <span>Ver Bases y Solicitud</span>
+                <i class="fa-solid fa-chevron-right text-[10px]"></i>
+              </button>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    window.abrirModalEmpleo = async function(id) {
+      const e = todosLosEmpleos.find(item => item.id === id);
+      if (!e) return;
+
+      const modal = document.getElementById('modal-detalle');
+      const contenedor = document.getElementById('modal-detalle-contenido');
+      const fechaPub = e.fecha_publicacion ? new Date(e.fecha_publicacion).toLocaleDateString('es-ES') : 'Reciente';
+      const fechaFin = e.fecha_fin_plazo ? new Date(e.fecha_fin_plazo).toLocaleDateString('es-ES') : 'Consultar bases';
+
+      let vipHtml = '';
+      if (window.suscripcionActiva) {
+        let urlBoe = `https://www.boe.es/diario_boe/txt.php?id=${encodeURIComponent(e.referencia_boe || e.id)}`;
+        let resumen = `Convocatoria oficial ${e.referencia_boe}. Tipo de acceso: ${e.tipo_acceso}. Titulación requerida: ${e.grupo_titulacion}.`;
+        if (supabaseClient) {
+          try {
+            const { data } = await supabaseClient.from('empleos_vip').select('*').eq('id', e.id).maybeSingle();
+            if (data) {
+              if (data.url_boe) urlBoe = data.url_boe;
+              if (data.resumen_requisitos) resumen = data.resumen_requisitos;
+            }
+          } catch {}
+        }
+
+        vipHtml = `
+          <div class="space-y-3 text-xs">
+            <div class="p-3 bg-emerald-50 rounded-xl border border-emerald-200 text-emerald-900 leading-relaxed">
+              <strong>Resumen de Requisitos:</strong> ${resumen}
+            </div>
+            <a href="${urlBoe}" target="_blank" rel="noopener"
+               class="w-full py-2.5 px-4 rounded-xl bg-caza-pizarra hover:bg-slate-800 text-white text-center font-bold text-xs flex items-center justify-center gap-2 transition">
+              <i class="fa-solid fa-file-lines text-amber-400"></i>
+              <span>Abrir Convocatoria Oficial en BOE.es →</span>
+            </a>
+          </div>
+        `;
+      } else {
+        vipHtml = `
+          <div class="p-4 rounded-2xl bg-gradient-to-br from-slate-900 to-caza-pizarra text-white text-center">
+            <i class="fa-solid fa-shield-halved text-emerald-400 text-2xl mb-2"></i>
+            <h5 class="text-xs sm:text-sm font-bold mb-1">Enlace directo al BOE, bases e instancia protegidos</h5>
+            <p class="text-[11px] text-slate-300 mb-3 max-w-sm mx-auto">
+              Con tu suscripción PRO (9 €/mes) accedes tanto a las subastas inmobiliarias como a todas las convocatorias de empleo y oposiciones listas para inscribirte.
+            </p>
+            <button onclick="cerrarModalDetalle(); abrirModalCheckout();"
+                    class="py-2.5 px-5 rounded-xl bg-emerald-500 hover:bg-emerald-600 text-slate-900 font-black text-xs transition shadow-md">
+              Desbloquear por 9 €/mes →
+            </button>
+          </div>
+        `;
+      }
+
+      contenedor.innerHTML = `
+        <div class="flex flex-wrap items-center gap-2 mb-3">
+          <span class="px-2.5 py-1 rounded-lg bg-slate-900 text-amber-400 text-xs font-extrabold">${e.ambito}</span>
+          <span class="px-2.5 py-1 rounded-lg bg-emerald-100 text-emerald-800 text-xs font-extrabold">${e.tipo_acceso}</span>
+          <span class="px-2.5 py-1 rounded-lg bg-sky-100 text-sky-800 text-xs font-extrabold">Grupo ${e.grupo_titulacion}</span>
+        </div>
+        <h3 class="text-sm sm:text-base font-black text-caza-pizarra mb-2 leading-snug">${e.titulo}</h3>
+        <p class="text-xs text-slate-500 mb-4 flex items-center gap-1.5">
+          <i class="fa-solid fa-landmark text-emerald-600"></i>
+          <span>${e.organismo} • ${e.provincia}</span>
+        </p>
+        <div class="bg-slate-50 p-3 rounded-2xl border border-slate-200 grid grid-cols-3 gap-2 text-center mb-5">
+          <div>
+            <div class="text-[10px] uppercase font-bold text-slate-400">Plazas</div>
+            <div class="text-xs sm:text-sm font-black text-emerald-600">${e.num_plazas || 'Ver bases'}</div>
+          </div>
+          <div>
+            <div class="text-[10px] uppercase font-bold text-slate-400">Publicado BOE</div>
+            <div class="text-xs sm:text-sm font-black text-caza-pizarra">${fechaPub}</div>
+          </div>
+          <div>
+            <div class="text-[10px] uppercase font-bold text-slate-400">Fin Estimado</div>
+            <div class="text-xs sm:text-sm font-black text-amber-600">${fechaFin}</div>
+          </div>
+        </div>
+        <div class="border-t border-slate-100 pt-4">
+          ${vipHtml}
+        </div>
+      `;
+      modal.classList.remove('hidden');
+    };
   </script>
 
 
@@ -2816,6 +3192,22 @@
           return;
         }
 
+        // 4B. Consultas de Empleo y Oposiciones (solo datos públicos agregados de empleos_publicos)
+        if (q.includes('oposicion') || q.includes('empleo') || q.includes('plaza') || q.includes('trabajo') || q.includes('bolsa')) {
+          const listaEmp = Array.isArray(todosLosEmpleos) ? todosLosEmpleos : [];
+          const totalEmp = listaEmp.length;
+          const sinReq = listaEmp.filter(e => e.grupo_titulacion === 'C2' || e.grupo_titulacion === 'AP / Sin requisitos').length;
+          agregarMensaje('bot', `
+            <p><strong>Radar de Empleo Público y Oposiciones:</strong></p>
+            <p>Actualmente hay <strong>${totalEmp} convocatorias oficiales</strong> cargadas en el radar (${sinReq} de grupo C2 o sin requisitos de titulación superior).</p>
+            <button type="button" onclick="cambiarModoRadar('empleos'); document.getElementById('categorias')?.scrollIntoView({ behavior: 'smooth' });"
+                    class="w-full mt-2 py-2 px-3 rounded-xl bg-amber-500 hover:bg-amber-600 text-slate-950 font-bold text-xs shadow-xs transition text-center">
+              💼 Ver Empleo y Oposiciones →
+            </button>
+          `);
+          return;
+        }
+
         // 5. Contacto / Duda personalizada / Fallback
         agregarMensaje('bot', `
           <p>No tengo una respuesta automática exacta para esa consulta, pero nuestro equipo puede ayudarte personalmente.</p>
@@ -2846,6 +3238,7 @@
                 <button type="button" onclick="window.chatbotEnviarRapido('¿Qué significa 100% Pleno Dominio?')" class="text-left px-2.5 py-1.5 rounded-xl bg-white border border-slate-200 hover:border-emerald-500 text-[11px] font-semibold text-slate-700 transition">🏠 ¿Qué significa 100% Pleno Dominio?</button>
                 <button type="button" onclick="window.chatbotEnviarRapido('¿Qué incluye el Plan PRO (9 €/mes)?')" class="text-left px-2.5 py-1.5 rounded-xl bg-white border border-slate-200 hover:border-emerald-500 text-[11px] font-semibold text-slate-700 transition">⭐ ¿Qué incluye el Plan PRO (9 €/mes)?</button>
                 <button type="button" onclick="window.chatbotEnviarRapido('¿Cuántas ofertas hay en una provincia?')" class="text-left px-2.5 py-1.5 rounded-xl bg-white border border-slate-200 hover:border-emerald-500 text-[11px] font-semibold text-slate-700 transition">📍 ¿Cuántas ofertas hay en [Provincia]?</button>
+                <button type="button" onclick="window.chatbotEnviarRapido('¿Cuántas oposiciones hay abiertas?')" class="text-left px-2.5 py-1.5 rounded-xl bg-white border border-slate-200 hover:border-amber-500 text-[11px] font-semibold text-slate-700 transition">💼 ¿Cuántas oposiciones hay abiertas?</button>
               </div>
             `);
           }
