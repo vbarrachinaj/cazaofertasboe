@@ -141,24 +141,40 @@
           </div>
         </a>
 
-        <!-- Menú Desktop (xl) -->
-        <nav class="hidden xl:flex items-center space-x-1 text-xs font-semibold text-slate-600">
-          <a href="#mapa-radar" onclick="cambiarModoRadar('subastas')" class="px-3 py-1.5 rounded-xl hover:text-emerald-700 hover:bg-slate-100 transition">🎯 Radar Subastas</a>
-          <a href="#categorias" onclick="cambiarModoRadar('empleos')" class="px-3 py-1.5 rounded-xl hover:text-emerald-700 hover:bg-slate-100 transition flex items-center gap-1">
-            <span>💼 Oposiciones</span>
-          </a>
-          <a href="#fases" class="px-3 py-1.5 rounded-xl hover:text-emerald-700 hover:bg-slate-100 transition">🚀 6 Pasos</a>
-          <a href="#calculadora" class="px-3 py-1.5 rounded-xl hover:text-emerald-700 hover:bg-slate-100 transition">🧮 Calculadora Real</a>
-          <a href="#riesgos" class="px-3 py-1.5 rounded-xl hover:text-emerald-700 hover:bg-slate-100 transition">🛡️ Cargas y Riesgos</a>
-          <a href="#estrategias" class="px-3 py-1.5 rounded-xl hover:text-emerald-700 hover:bg-slate-100 transition">💡 5 Estrategias</a>
-          <a href="#faq" class="px-3 py-1.5 rounded-xl bg-emerald-50 text-emerald-700 border border-emerald-200 hover:bg-emerald-100 transition flex items-center gap-1">
-            <span>FAQ Oficial</span>
-            <span class="bg-emerald-600 text-white text-[10px] px-1.5 py-0.2 rounded-full font-bold">36</span>
-          </a>
-          <button type="button" onclick="abrirModalContacto()" class="px-3 py-1.5 rounded-xl hover:text-emerald-700 hover:bg-slate-100 transition flex items-center gap-1">
+        <!-- Selector Principal de Apartado + Menú Contextual Desktop -->
+        <div class="hidden xl:flex items-center gap-2">
+          <div class="inline-flex bg-slate-100 p-1 rounded-xl border border-slate-200">
+            <button type="button" id="nav-tab-subastas" onclick="cambiarModoRadar('subastas')"
+                    class="px-3 py-1.5 rounded-lg text-xs font-extrabold bg-caza-pizarra text-white shadow-xs transition-all flex items-center gap-1.5">
+              <span>🏠 Subastas</span>
+            </button>
+            <button type="button" id="nav-tab-empleos" onclick="cambiarModoRadar('empleos')"
+                    class="px-3 py-1.5 rounded-lg text-xs font-bold text-slate-600 hover:text-slate-900 transition-all flex items-center gap-1.5">
+              <span>💼 Oposiciones</span>
+              <span id="count-empleos-total" class="px-1.5 py-0.2 rounded-full text-[10px] bg-amber-500 text-slate-950 font-black">0</span>
+            </button>
+          </div>
+
+          <nav id="nav-links-subastas" class="flex items-center space-x-1 text-xs font-semibold text-slate-600">
+            <a href="#mapa-radar" class="px-2.5 py-1.5 rounded-xl hover:text-emerald-700 hover:bg-slate-100 transition">🎯 Mapa</a>
+            <a href="#fases" class="px-2.5 py-1.5 rounded-xl hover:text-emerald-700 hover:bg-slate-100 transition">🚀 6 Pasos</a>
+            <a href="#calculadora" class="px-2.5 py-1.5 rounded-xl hover:text-emerald-700 hover:bg-slate-100 transition">🧮 Gastos</a>
+            <a href="#riesgos" class="px-2.5 py-1.5 rounded-xl hover:text-emerald-700 hover:bg-slate-100 transition">🛡️ Riesgos</a>
+            <a href="#faq" class="px-2.5 py-1.5 rounded-xl bg-emerald-50 text-emerald-700 border border-emerald-200 hover:bg-emerald-100 transition">FAQ 36</a>
+          </nav>
+
+          <nav id="nav-links-empleos" class="hidden flex items-center space-x-1 text-xs font-semibold text-slate-600">
+            <a href="#seccion-empleos" class="px-2.5 py-1.5 rounded-xl hover:text-emerald-700 hover:bg-slate-100 transition">💼 Plazas</a>
+            <a href="#opo-requisitos" class="px-2.5 py-1.5 rounded-xl hover:text-emerald-700 hover:bg-slate-100 transition">📋 Requisitos</a>
+            <a href="#opo-fases" class="px-2.5 py-1.5 rounded-xl hover:text-emerald-700 hover:bg-slate-100 transition">🚀 Presentarse</a>
+            <a href="#opo-calculadora" class="px-2.5 py-1.5 rounded-xl hover:text-emerald-700 hover:bg-slate-100 transition">🧮 Tasas</a>
+            <a href="#opo-faq" class="px-2.5 py-1.5 rounded-xl bg-amber-50 text-amber-800 border border-amber-200 hover:bg-amber-100 transition">FAQ Opos</a>
+          </nav>
+
+          <button type="button" onclick="abrirModalContacto()" class="px-2.5 py-1.5 rounded-xl text-xs font-semibold text-slate-600 hover:text-emerald-700 hover:bg-slate-100 transition flex items-center gap-1">
             <span>📩 Contacto</span>
           </button>
-        </nav>
+        </div>
 
         <!-- Acciones Cabecera: Acceso PRO + Login + Hamburger Móvil -->
         <div class="flex items-center gap-1.5 sm:gap-2.5">
@@ -247,19 +263,26 @@
       </div>
     </div>
 
-    <!-- Barra de Accesos Rápidos Móvil (Desplazamiento horizontal táctil) -->
-    <div class="xl:hidden bg-slate-900/90 text-slate-300 border-t border-slate-800/80 overflow-x-auto no-scrollbar py-2 px-3">
-      <div class="flex items-center space-x-3 text-xs font-medium whitespace-nowrap">
-        <a href="#mapa-radar" class="text-emerald-400 font-bold px-2 py-0.5 rounded-lg bg-emerald-500/10">🎯 Radar Mapa</a>
-        <a href="#fases" class="text-slate-300 hover:text-white">🚀 6 Pasos</a>
-        <a href="#calculadora" class="text-amber-400 font-semibold hover:text-amber-300">🧮 Calculadora</a>
-        <a href="#riesgos" class="text-slate-300 hover:text-white">🛡️ Riesgos LEC</a>
-        <a href="#estrategias" class="text-slate-300 hover:text-white">💡 Estrategias</a>
-        <a href="#faq" class="text-emerald-400 font-bold">❓ 36 Preguntas</a>
+    <!-- Barra de Accesos Rápidos Móvil (Conmutador de Apartados) -->
+    <div class="xl:hidden bg-slate-900 text-slate-300 border-t border-slate-800 py-2 px-3 flex items-center justify-between gap-2">
+      <div class="inline-flex bg-slate-950 p-0.5 rounded-lg border border-slate-800 shrink-0">
+        <button type="button" id="movil-tab-subastas" onclick="cambiarModoRadar('subastas')"
+                class="px-2.5 py-1 rounded-md text-[11px] font-extrabold bg-emerald-500 text-slate-950 transition">🏠 Subastas</button>
+        <button type="button" id="movil-tab-empleos" onclick="cambiarModoRadar('empleos')"
+                class="px-2.5 py-1 rounded-md text-[11px] font-bold text-slate-300 transition">💼 Oposiciones</button>
+      </div>
+      <div class="flex items-center space-x-2.5 text-[11px] font-medium whitespace-nowrap overflow-x-auto no-scrollbar">
+        <a href="#mapa-radar" onclick="cambiarModoRadar('subastas')" class="text-emerald-400 font-bold">Mapa</a>
+        <a href="#opo-requisitos" onclick="cambiarModoRadar('empleos')" class="text-amber-400 font-bold">Requisitos</a>
+        <button type="button" onclick="abrirModalContacto()" class="text-slate-300">📩 Contacto</button>
       </div>
     </div>
   </header>
 
+  <!-- ========================================================================= -->
+  <!-- APARTADO A: SUBASTAS BOE (COMPLETO E INDEPENDIENTE) -->
+  <!-- ========================================================================= -->
+  <div id="vista-subastas">
 <section id="inicio" class="relative bg-slate-900 text-white overflow-hidden pt-12 pb-16 lg:pt-20 lg:pb-24 border-b border-slate-800">
         <!-- Decoración geométrica de fondo -->
         <div class="absolute inset-0 opacity-10 pointer-events-none">
@@ -320,29 +343,10 @@
     </section>
 
   <!-- ========================================================================= -->
-  <!-- 3. BARRA DE MODO (SUBASTAS vs EMPLEO/OPOSICIONES) + CATEGORÍAS -->
+  <!-- 3. BARRA DE CATEGORÍAS DE SUBASTAS -->
   <!-- ========================================================================= -->
   <section id="categorias" class="bg-slate-900 border-b border-slate-800 py-3 px-3 sm:px-6 sticky top-16 z-30 shadow-md">
-    <div class="max-w-7xl mx-auto space-y-2.5">
-      <!-- Selector principal de Radar -->
-      <div class="flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-slate-800/80">
-        <div class="inline-flex bg-slate-950 p-1 rounded-xl border border-slate-800">
-          <button type="button" id="btn-modo-subastas" onclick="cambiarModoRadar('subastas')"
-                  class="px-3.5 py-1.5 rounded-lg text-xs font-extrabold bg-emerald-500 text-slate-950 shadow-xs transition-all flex items-center gap-1.5">
-            <span>🏠 Subastas BOE</span>
-          </button>
-          <button type="button" id="btn-modo-empleos" onclick="cambiarModoRadar('empleos')"
-                  class="px-3.5 py-1.5 rounded-lg text-xs font-bold text-slate-300 hover:text-white transition-all flex items-center gap-1.5">
-            <span>💼 Empleo y Oposiciones</span>
-            <span id="count-empleos-total" class="px-1.5 py-0.2 rounded-full text-[10px] bg-amber-500 text-slate-950 font-black">0</span>
-          </button>
-        </div>
-        <span id="radar-mode-hint" class="text-[11px] text-slate-400 hidden sm:inline">
-          Subastas judiciales y administrativas verificadas en mapa
-        </span>
-      </div>
-
-      <!-- Categorías de Subastas -->
+    <div class="max-w-7xl mx-auto">
       <div id="filtros-cat-subastas" class="flex items-center gap-2 overflow-x-auto no-scrollbar py-0.5">
         <button onclick="filtrarCategoria('todas')" id="btn-cat-todas" 
                 class="cat-pill active flex items-center gap-1.5 text-xs font-bold px-3.5 py-1.5 rounded-xl bg-emerald-500 text-slate-900 border border-emerald-400 transition-all whitespace-nowrap shadow-sm">
@@ -378,30 +382,6 @@
                 class="cat-pill flex items-center gap-1.5 text-xs font-semibold px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 border border-slate-700 transition-all whitespace-nowrap">
           <i class="fa-solid fa-truck text-purple-400 text-[11px]"></i>
           <span>🚙 Vehículos (<span id="count-vehiculo">0</span>)</span>
-        </button>
-      </div>
-
-      <!-- Categorías de Empleo y Oposiciones -->
-      <div id="filtros-cat-empleos" class="hidden flex items-center gap-2 overflow-x-auto no-scrollbar py-0.5">
-        <button onclick="filtrarAmbitoEmpleo('todos')" id="btn-emp-todos"
-                class="emp-pill flex items-center gap-1.5 text-xs font-bold px-3.5 py-1.5 rounded-xl bg-amber-500 text-slate-950 border border-amber-400 transition-all whitespace-nowrap shadow-sm">
-          <span>🌐 Todos (<span id="count-emp-todos">0</span>)</span>
-        </button>
-        <button onclick="filtrarAmbitoEmpleo('Estatal')" id="btn-emp-Estatal"
-                class="emp-pill flex items-center gap-1.5 text-xs font-semibold px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 border border-slate-700 transition-all whitespace-nowrap">
-          <span>🏛️ Estatal (<span id="count-emp-Estatal">0</span>)</span>
-        </button>
-        <button onclick="filtrarAmbitoEmpleo('Autonómico')" id="btn-emp-Autonómico"
-                class="emp-pill flex items-center gap-1.5 text-xs font-semibold px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 border border-slate-700 transition-all whitespace-nowrap">
-          <span>🗺️ Autonómico (<span id="count-emp-Autonómico">0</span>)</span>
-        </button>
-        <button onclick="filtrarAmbitoEmpleo('Local')" id="btn-emp-Local"
-                class="emp-pill flex items-center gap-1.5 text-xs font-semibold px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 border border-slate-700 transition-all whitespace-nowrap">
-          <span>🏙️ Ayuntamientos / Local (<span id="count-emp-Local">0</span>)</span>
-        </button>
-        <button onclick="filtrarAmbitoEmpleo('Universidades')" id="btn-emp-Universidades"
-                class="emp-pill flex items-center gap-1.5 text-xs font-semibold px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 border border-slate-700 transition-all whitespace-nowrap">
-          <span>🎓 Universidades (<span id="count-emp-Universidades">0</span>)</span>
         </button>
       </div>
     </div>
@@ -507,68 +487,6 @@
           </div>
         </main>
 
-      </div>
-    </div>
-  </section>
-
-  <!-- ========================================================================= -->
-  <!-- 5B. RADAR EMPLEO Y OPOSICIONES (OCULTO POR DEFECTO HASTA CAMBIAR DE MODO) -->
-  <!-- ========================================================================= -->
-  <section id="seccion-empleos" class="hidden border-b border-caza-borde bg-slate-50/70 py-5 sm:py-8">
-    <div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 space-y-5">
-
-      <!-- Estadísticas Empleo en vivo -->
-      <div class="grid grid-cols-2 md:grid-cols-4 gap-2.5 sm:gap-4 text-center">
-        <div class="bg-white p-3 rounded-2xl border border-slate-200 shadow-2xs">
-          <div class="text-[10px] uppercase font-bold text-slate-400 tracking-wider">Convocatorias Activas</div>
-          <div id="stat-emp-total" class="text-base sm:text-xl font-black text-caza-pizarra">0</div>
-        </div>
-        <div class="bg-white p-3 rounded-2xl border border-slate-200 shadow-2xs">
-          <div class="text-[10px] uppercase font-bold text-slate-400 tracking-wider">Plazas Detectadas</div>
-          <div id="stat-emp-plazas" class="text-base sm:text-xl font-black text-emerald-600">0</div>
-        </div>
-        <div class="bg-white p-3 rounded-2xl border border-slate-200 shadow-2xs">
-          <div class="text-[10px] uppercase font-bold text-slate-400 tracking-wider">Ámbito Local / Ayto.</div>
-          <div id="stat-emp-local" class="text-base sm:text-xl font-black text-caza-pizarra">0</div>
-        </div>
-        <div class="bg-white p-3 rounded-2xl border border-slate-200 shadow-2xs">
-          <div class="text-[10px] uppercase font-bold text-slate-400 tracking-wider">Sin Requisitos / C2</div>
-          <div id="stat-emp-accesibles" class="text-base sm:text-xl font-black text-amber-600">0</div>
-        </div>
-      </div>
-
-      <!-- Barra de búsqueda y filtros específicos de Empleo -->
-      <div class="bg-white p-3.5 sm:p-4 rounded-2xl border border-slate-200 shadow-xs grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5">
-        <div class="relative lg:col-span-2">
-          <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-xs"></i>
-          <input type="text" id="emp-busqueda" oninput="aplicarFiltrosEmpleo()"
-                 placeholder="Buscar por puesto, ayuntamiento, provincia, cuerpo..."
-                 class="w-full bg-slate-50 border border-slate-200 rounded-xl pl-9 pr-3 py-2.5 text-xs focus:bg-white focus:outline-none focus:border-emerald-500 transition">
-        </div>
-        <select id="emp-filtro-tipo" onchange="aplicarFiltrosEmpleo()"
-                class="bg-slate-50 border border-slate-200 rounded-xl px-3 py-2.5 text-xs text-slate-700 focus:outline-none focus:border-emerald-500">
-          <option value="todos">Acceso: Todos</option>
-          <option value="Oposición">Oposición</option>
-          <option value="Concurso-Oposición">Concurso-Oposición</option>
-          <option value="Bolsa de Empleo">Bolsa de Empleo</option>
-          <option value="Concurso">Concurso</option>
-          <option value="Empleo Público">Empleo Público</option>
-        </select>
-        <select id="emp-filtro-grupo" onchange="aplicarFiltrosEmpleo()"
-                class="bg-slate-50 border border-slate-200 rounded-xl px-3 py-2.5 text-xs text-slate-700 focus:outline-none focus:border-emerald-500">
-          <option value="todos">Titulación: Todas</option>
-          <option value="AP / Sin requisitos">Sin requisitos / AP</option>
-          <option value="C2">C2 (ESO / Graduado)</option>
-          <option value="C1">C1 (Bachiller / FP)</option>
-          <option value="A2">A2 (Grado / Diplomatura)</option>
-          <option value="A1">A1 (Grado / Licenciatura)</option>
-          <option value="Varios">Varios / A consultar</option>
-        </select>
-      </div>
-
-      <!-- Grid de Tarjetas de Empleo y Oposiciones -->
-      <div id="lista-empleos" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3.5 sm:gap-4">
-        <!-- Renderizado dinámico desde empleos_publicos -->
       </div>
     </div>
   </section>
@@ -1227,6 +1145,418 @@
             <p class="text-slate-500 text-sm mt-1">Prueba con otras palabras como "depósito", "hipoteca", "plazo", "catastro" o "impuestos".</p>
         </div>
     </section>
+  </div><!-- /#vista-subastas -->
+
+  <!-- ========================================================================= -->
+  <!-- APARTADO B: EMPLEO PÚBLICO Y OPOSICIONES (COMPLETO E INDEPENDIENTE) -->
+  <!-- ========================================================================= -->
+  <div id="vista-oposiciones" class="hidden">
+
+    <!-- HERO PORTADA OPOSICIONES -->
+    <section id="opo-inicio" class="relative bg-slate-900 text-white overflow-hidden pt-12 pb-16 lg:pt-20 lg:pb-24 border-b border-slate-800">
+      <div class="absolute inset-0 opacity-10 pointer-events-none">
+        <svg class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <pattern id="grid-pattern-opo" width="40" height="40" patternUnits="userSpaceOnUse">
+              <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#F59E0B" stroke-width="1"/>
+            </pattern>
+          </defs>
+          <rect width="100%" height="100%" fill="url(#grid-pattern-opo)" />
+        </svg>
+      </div>
+
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+        <div class="max-w-3xl">
+          <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-amber-500/10 border border-amber-500/30 text-amber-400 text-xs font-semibold mb-6">
+            <span class="w-2 h-2 rounded-full bg-amber-400 animate-pulse"></span>
+            Radar Diario Oficial · BOE Sección II.B e Inscripción IPS (TREBEP)
+          </div>
+          <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight leading-tight mb-6">
+            Encuentra tu plaza en <span class="text-transparent bg-clip-text bg-gradient-to-r from-amber-400 to-emerald-400">Oposiciones y Empleo Público</span> del BOE
+          </h1>
+          <p class="text-base sm:text-lg text-slate-300 leading-relaxed mb-8">
+            Convocatorias oficiales de Ayuntamientos, Comunidades Autónomas, Estado y Universidades actualizadas cada día. Comprueba los requisitos legales, descubre si estás exento de tasas y sigue los pasos exactos para presentar tu instancia online sin errores.
+          </p>
+          <div class="flex flex-col sm:flex-row gap-4">
+            <a href="#seccion-empleos" class="px-6 py-3.5 rounded-xl bg-amber-500 hover:bg-amber-600 text-slate-950 font-bold text-center shadow-lg shadow-amber-500/20 transition flex items-center justify-center gap-2">
+              <span>Ver Convocatorias Abiertas</span>
+              <i class="fa-solid fa-arrow-down text-xs"></i>
+            </a>
+            <a href="#opo-fases" class="px-6 py-3.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-white border border-slate-700 font-semibold text-center transition flex items-center justify-center gap-2">
+              <i class="fa-solid fa-list-check text-emerald-400"></i>
+              <span>Cómo Presentarse Paso a Paso</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- 4 Tarjetas resumen rápido Oposiciones -->
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 mt-12 pt-8 border-t border-slate-800">
+          <div class="bg-slate-800/60 backdrop-blur p-4 rounded-2xl border border-slate-700/70">
+            <div class="text-amber-400 font-extrabold text-2xl">20 Días Hábiles</div>
+            <div class="text-xs text-slate-300 mt-1">Plazo general habitual para echar la solicitud desde que sale en el BOE.</div>
+          </div>
+          <div class="bg-slate-800/60 backdrop-blur p-4 rounded-2xl border border-slate-700/70">
+            <div class="text-emerald-400 font-extrabold text-2xl">Desde ESO / AP</div>
+            <div class="text-xs text-slate-300 mt-1">Plazas accesibles desde sin titulación superior o ESO (C2) hasta Grado (A1/A2).</div>
+          </div>
+          <div class="bg-slate-800/60 backdrop-blur p-4 rounded-2xl border border-slate-700/70">
+            <div class="text-amber-400 font-extrabold text-2xl">100% Online</div>
+            <div class="text-xs text-slate-300 mt-1">Inscripción telemática vía portal <strong>IPS</strong> o Sede Electrónica con Certificado/Cl@ve.</div>
+          </div>
+          <div class="bg-slate-800/60 backdrop-blur p-4 rounded-2xl border border-slate-700/70">
+            <div class="text-emerald-400 font-extrabold text-2xl">0 € Exención</div>
+            <div class="text-xs text-slate-300 mt-1">Exención total de tasas para demandantes de empleo (&ge;1 mes) y discapacidad &ge;33%.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- BARRA DE ÁMBITOS EMPLEO -->
+    <section id="categorias-empleos" class="bg-slate-900 border-b border-slate-800 py-3 px-3 sm:px-6 sticky top-16 z-30 shadow-md">
+      <div class="max-w-7xl mx-auto">
+        <div id="filtros-cat-empleos" class="flex items-center gap-2 overflow-x-auto no-scrollbar py-0.5">
+          <button onclick="filtrarAmbitoEmpleo('todos')" id="btn-emp-todos"
+                  class="emp-pill flex items-center gap-1.5 text-xs font-bold px-3.5 py-1.5 rounded-xl bg-amber-500 text-slate-950 border border-amber-400 transition-all whitespace-nowrap shadow-sm">
+            <span>🌐 Todos (<span id="count-emp-todos">0</span>)</span>
+          </button>
+          <button onclick="filtrarAmbitoEmpleo('Estatal')" id="btn-emp-Estatal"
+                  class="emp-pill flex items-center gap-1.5 text-xs font-semibold px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 border border-slate-700 transition-all whitespace-nowrap">
+            <span>🏛️ Estatal (<span id="count-emp-Estatal">0</span>)</span>
+          </button>
+          <button onclick="filtrarAmbitoEmpleo('Autonómico')" id="btn-emp-Autonómico"
+                  class="emp-pill flex items-center gap-1.5 text-xs font-semibold px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 border border-slate-700 transition-all whitespace-nowrap">
+            <span>🗺️ Autonómico (<span id="count-emp-Autonómico">0</span>)</span>
+          </button>
+          <button onclick="filtrarAmbitoEmpleo('Local')" id="btn-emp-Local"
+                  class="emp-pill flex items-center gap-1.5 text-xs font-semibold px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 border border-slate-700 transition-all whitespace-nowrap">
+            <span>🏙️ Ayuntamientos / Local (<span id="count-emp-Local">0</span>)</span>
+          </button>
+          <button onclick="filtrarAmbitoEmpleo('Universidades')" id="btn-emp-Universidades"
+                  class="emp-pill flex items-center gap-1.5 text-xs font-semibold px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 border border-slate-700 transition-all whitespace-nowrap">
+            <span>🎓 Universidades (<span id="count-emp-Universidades">0</span>)</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- RADAR DE CONVOCATORIAS EMPLEO -->
+    <section id="seccion-empleos" class="border-b border-caza-borde bg-slate-50/70 py-6 sm:py-8">
+      <div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 space-y-5">
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-2.5 sm:gap-4 text-center">
+          <div class="bg-white p-3 rounded-2xl border border-slate-200 shadow-2xs">
+            <div class="text-[10px] uppercase font-bold text-slate-400 tracking-wider">Convocatorias Activas</div>
+            <div id="stat-emp-total" class="text-base sm:text-xl font-black text-caza-pizarra">0</div>
+          </div>
+          <div class="bg-white p-3 rounded-2xl border border-slate-200 shadow-2xs">
+            <div class="text-[10px] uppercase font-bold text-slate-400 tracking-wider">Plazas Detectadas</div>
+            <div id="stat-emp-plazas" class="text-base sm:text-xl font-black text-emerald-600">0</div>
+          </div>
+          <div class="bg-white p-3 rounded-2xl border border-slate-200 shadow-2xs">
+            <div class="text-[10px] uppercase font-bold text-slate-400 tracking-wider">Ámbito Local / Ayto.</div>
+            <div id="stat-emp-local" class="text-base sm:text-xl font-black text-caza-pizarra">0</div>
+          </div>
+          <div class="bg-white p-3 rounded-2xl border border-slate-200 shadow-2xs">
+            <div class="text-[10px] uppercase font-bold text-slate-400 tracking-wider">Sin Requisitos / C2</div>
+            <div id="stat-emp-accesibles" class="text-base sm:text-xl font-black text-amber-600">0</div>
+          </div>
+        </div>
+
+        <div class="bg-white p-3.5 sm:p-4 rounded-2xl border border-slate-200 shadow-xs grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5">
+          <div class="relative lg:col-span-2">
+            <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-xs"></i>
+            <input type="text" id="emp-busqueda" oninput="aplicarFiltrosEmpleo()"
+                   placeholder="Buscar por puesto, ayuntamiento, provincia, cuerpo..."
+                   class="w-full bg-slate-50 border border-slate-200 rounded-xl pl-9 pr-3 py-2.5 text-xs focus:bg-white focus:outline-none focus:border-emerald-500 transition">
+          </div>
+          <select id="emp-filtro-tipo" onchange="aplicarFiltrosEmpleo()"
+                  class="bg-slate-50 border border-slate-200 rounded-xl px-3 py-2.5 text-xs text-slate-700 focus:outline-none focus:border-emerald-500">
+            <option value="todos">Acceso: Todos</option>
+            <option value="Oposición">Oposición</option>
+            <option value="Concurso-Oposición">Concurso-Oposición</option>
+            <option value="Bolsa de Empleo">Bolsa de Empleo</option>
+            <option value="Concurso">Concurso</option>
+            <option value="Empleo Público">Empleo Público</option>
+          </select>
+          <select id="emp-filtro-grupo" onchange="aplicarFiltrosEmpleo()"
+                  class="bg-slate-50 border border-slate-200 rounded-xl px-3 py-2.5 text-xs text-slate-700 focus:outline-none focus:border-emerald-500">
+            <option value="todos">Titulación: Todas</option>
+            <option value="AP / Sin requisitos">Sin requisitos / AP</option>
+            <option value="C2">C2 (ESO / Graduado)</option>
+            <option value="C1">C1 (Bachiller / FP)</option>
+            <option value="A2">A2 (Grado / Diplomatura)</option>
+            <option value="A1">A1 (Grado / Licenciatura)</option>
+            <option value="Varios">Varios / A consultar</option>
+          </select>
+        </div>
+
+        <div id="lista-empleos" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3.5 sm:gap-4"></div>
+      </div>
+    </section>
+
+    <!-- SECCIÓN: REQUISITOS GENERALES Y GRUPOS DE TITULACIÓN -->
+    <section id="opo-requisitos" class="py-16 lg:py-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-3xl mx-auto mb-12">
+        <span class="text-emerald-700 font-bold text-xs uppercase tracking-wider bg-emerald-100 px-3 py-1 rounded-full">Artículo 56 del TREBEP</span>
+        <h2 class="text-2xl sm:text-4xl font-extrabold text-slate-900 mt-3">Requisitos Generales y Grupos de Acceso</h2>
+        <p class="text-slate-600 mt-3 text-base">Todos los requisitos deben poseerse el día en que finaliza el plazo de presentación de solicitudes y mantenerse hasta la toma de posesión.</p>
+      </div>
+
+      <!-- 4 Requisitos comunes -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 mb-12">
+        <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-xs">
+          <div class="w-10 h-10 rounded-xl bg-slate-900 text-emerald-400 flex items-center justify-center mb-3"><i class="fa-solid fa-passport"></i></div>
+          <h3 class="font-bold text-slate-900 text-base mb-1.5">1. Nacionalidad</h3>
+          <p class="text-xs text-slate-600 leading-relaxed">Nacionalidad española, de un Estado miembro de la UE, cónyuge/descendientes (&lt;21 años o dependientes) de ciudadanos UE, o tratados internacionales aplicables.</p>
+        </div>
+        <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-xs">
+          <div class="w-10 h-10 rounded-xl bg-slate-900 text-amber-400 flex items-center justify-center mb-3"><i class="fa-solid fa-cake-candles"></i></div>
+          <h3 class="font-bold text-slate-900 text-base mb-1.5">2. Edad</h3>
+          <p class="text-xs text-slate-600 leading-relaxed">Tener cumplidos <strong>16 años</strong> y no exceder la edad máxima de jubilación forzosa. (Cuerpos con ejercicio de autoridad suelen exigir mínimo 18 años).</p>
+        </div>
+        <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-xs">
+          <div class="w-10 h-10 rounded-xl bg-slate-900 text-emerald-400 flex items-center justify-center mb-3"><i class="fa-solid fa-heart-pulse"></i></div>
+          <h3 class="font-bold text-slate-900 text-base mb-1.5">3. Capacidad Funcional</h3>
+          <p class="text-xs text-slate-600 leading-relaxed">Poseer la capacidad funcional necesaria para desempeñar las tareas habituales del puesto (reservándose cupo específico para discapacidad &ge; 33%).</p>
+        </div>
+        <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-xs">
+          <div class="w-10 h-10 rounded-xl bg-slate-900 text-amber-400 flex items-center justify-center mb-3"><i class="fa-solid fa-scale-balanced"></i></div>
+          <h3 class="font-bold text-slate-900 text-base mb-1.5">4. Habilitación Legal</h3>
+          <p class="text-xs text-slate-600 leading-relaxed">No haber sido separado por expediente disciplinario de ninguna Administración ni hallarse en inhabilitación absoluta o especial por resolución judicial.</p>
+        </div>
+      </div>
+
+      <!-- Grupos de Titulación -->
+      <div class="bg-slate-900 text-white rounded-3xl p-6 sm:p-8 border border-slate-800 shadow-xl">
+        <h3 class="text-lg sm:text-xl font-extrabold mb-5 flex items-center gap-2">
+          <i class="fa-solid fa-graduation-cap text-amber-400"></i>
+          <span>¿Qué titulación exige cada Grupo Oficial?</span>
+        </h3>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3.5">
+          <div class="bg-slate-800/80 p-4 rounded-2xl border border-slate-700">
+            <span class="px-2 py-0.5 rounded-md bg-emerald-500 text-slate-950 font-black text-xs">AP / Otros</span>
+            <h4 class="font-bold text-sm mt-2 mb-1">Sin requisito de título</h4>
+            <p class="text-[11px] text-slate-300">Agrupaciones Profesionales: operarios, peones, conserjes, limpieza, mantenimiento.</p>
+          </div>
+          <div class="bg-slate-800/80 p-4 rounded-2xl border border-slate-700">
+            <span class="px-2 py-0.5 rounded-md bg-emerald-500 text-slate-950 font-black text-xs">Grupo C2</span>
+            <h4 class="font-bold text-sm mt-2 mb-1">Graduado en ESO</h4>
+            <p class="text-[11px] text-slate-300">Educación Secundaria Obligatoria o equivalente. Ej: Auxiliar Administrativo, Auxiliar de Servicios.</p>
+          </div>
+          <div class="bg-slate-800/80 p-4 rounded-2xl border border-slate-700">
+            <span class="px-2 py-0.5 rounded-md bg-amber-400 text-slate-950 font-black text-xs">Grupo C1</span>
+            <h4 class="font-bold text-sm mt-2 mb-1">Bachiller o FP Medio</h4>
+            <p class="text-[11px] text-slate-300">Bachillerato, Técnico (FP Grado Medio) o equivalente. Ej: Administrativo, Policía Local, Bombero.</p>
+          </div>
+          <div class="bg-slate-800/80 p-4 rounded-2xl border border-slate-700">
+            <span class="px-2 py-0.5 rounded-md bg-sky-400 text-slate-950 font-black text-xs">Grupo A2</span>
+            <h4 class="font-bold text-sm mt-2 mb-1">Grado / Diplomatura</h4>
+            <p class="text-[11px] text-slate-300">Grado universitario, Diplomatura o Ingeniería Técnica. Ej: Gestión, Enfermería, Maestros.</p>
+          </div>
+          <div class="bg-slate-800/80 p-4 rounded-2xl border border-slate-700">
+            <span class="px-2 py-0.5 rounded-md bg-purple-400 text-slate-950 font-black text-xs">Grupo A1</span>
+            <h4 class="font-bold text-sm mt-2 mb-1">Grado / Licenciatura</h4>
+            <p class="text-[11px] text-slate-300">Grado universitario, Licenciatura o Ingeniería Superior. Ej: Técnicos Superiores, Médicos, Inspectores.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECCIÓN: CÓMO PRESENTARSE PASO A PASO (6 FASES) -->
+    <section id="opo-fases" class="py-16 lg:py-20 bg-white border-y border-slate-200">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center max-w-3xl mx-auto mb-14">
+          <span class="text-amber-700 font-bold text-xs uppercase tracking-wider bg-amber-100 px-3 py-1 rounded-full">Guía Oficial de Inscripción</span>
+          <h2 class="text-2xl sm:text-4xl font-extrabold text-slate-900 mt-3">Cómo presentarse a unas oposiciones en 6 pasos</h2>
+          <p class="text-slate-600 mt-3 text-base">Olvídate del antiguo papel del Modelo 790. Hoy casi todas las convocatorias se tramitan 100% online en pocos minutos.</p>
+          <div class="mt-4 flex flex-wrap items-center justify-center gap-2">
+            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-emerald-100 text-emerald-800">
+              <i class="fa-solid fa-lock-open text-emerald-600"></i> Fases 1 y 2 en abierto
+            </span>
+            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-amber-100 text-amber-900 border border-amber-200">
+              <i class="fa-solid fa-lock text-amber-600"></i> Fases 3 a 6: Exenciones, NRC y Subsanación PRO
+            </span>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          <!-- FASE 1 (GRATIS) -->
+          <div class="bg-slate-50 rounded-2xl p-6 border border-slate-200 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between mb-4">
+                <span class="w-10 h-10 rounded-xl bg-slate-900 text-emerald-400 font-extrabold flex items-center justify-center text-lg">1</span>
+                <span class="text-xs font-semibold text-emerald-700 bg-emerald-100 px-2.5 py-1 rounded-lg">En Abierto</span>
+              </div>
+              <h3 class="text-lg font-bold text-slate-900 mb-2">Identidad Digital y Plazo</h3>
+              <p class="text-sm text-slate-600 leading-relaxed mb-3">
+                Necesitas tener activo el <strong>Certificado Digital (FNMT)</strong>, DNIe o <strong>Cl@ve Permanente</strong> antes de que acaben los <strong>20 días hábiles</strong> desde la publicación en el BOE.
+              </p>
+              <ul class="text-xs text-slate-600 space-y-1.5 border-t border-slate-200 pt-3">
+                <li class="flex items-center gap-2"><span class="text-emerald-600 font-bold">✓</span> Sábados, domingos y festivos no cuentan en días hábiles.</li>
+                <li class="flex items-center gap-2"><span class="text-emerald-600 font-bold">✓</span> Verifica la fecha límite en las bases específicas.</li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- FASE 2 (GRATIS) -->
+          <div class="bg-slate-50 rounded-2xl p-6 border border-slate-200 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between mb-4">
+                <span class="w-10 h-10 rounded-xl bg-slate-900 text-emerald-400 font-extrabold flex items-center justify-center text-lg">2</span>
+                <span class="text-xs font-semibold text-emerald-700 bg-emerald-100 px-2.5 py-1 rounded-lg">En Abierto</span>
+              </div>
+              <h3 class="text-lg font-bold text-slate-900 mb-2">Portal IPS y Modelo 790</h3>
+              <p class="text-sm text-slate-600 leading-relaxed mb-3">
+                Para oposiciones del Estado entra en <strong>ips.redsara.es</strong> (o en la Sede Electrónica del Ayuntamiento/CCAA). Selecciona turno libre o discapacidad y tu provincia de examen.
+              </p>
+              <ul class="text-xs text-slate-600 space-y-1.5 border-t border-slate-200 pt-3">
+                <li class="flex items-center gap-2"><span class="text-emerald-600 font-bold">✓</span> Revisa que tu titulación coincida con el grupo exigido.</li>
+                <li class="flex items-center gap-2"><span class="text-emerald-600 font-bold">✓</span> Marca adaptaciones de tiempo/medios si tienes discapacidad.</li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- FASES 3 a 6 (PRO) -->
+          <div class="fase-vip-card relative bg-white rounded-2xl p-6 shadow-sm border border-slate-200 flex flex-col justify-between overflow-hidden">
+            <div>
+              <div class="flex items-center justify-between mb-4">
+                <span class="w-10 h-10 rounded-xl bg-slate-900 text-amber-400 font-extrabold flex items-center justify-center text-lg">3</span>
+                <span class="fase-tag-vip text-xs font-semibold text-amber-800 bg-amber-100 px-2.5 py-1 rounded-lg flex items-center gap-1"><i class="fa-solid fa-lock text-[10px]"></i> Solo Miembros PRO</span>
+              </div>
+              <h3 class="text-lg font-bold text-slate-900 mb-2">Tasas, Código NRC y Exenciones</h3>
+              <div class="fase-vip-contenido blur-xs sm:blur-[2.5px] select-none opacity-40 pointer-events-none transition-all duration-300">
+                <p class="text-sm text-slate-600 leading-relaxed mb-3">
+                  El pago con tarjeta o cargo genera un código <strong>NRC</strong> de la AEAT. Si eres demandante de empleo (&ge;1 mes sin rechazar ofertas) o tienes discapacidad &ge;33%, marca la exención del 100% y adjunta el justificante SEPE si procede.
+                </p>
+              </div>
+            </div>
+            <div class="fase-lock-overlay mt-3 pt-3 border-t border-slate-100 text-center">
+              <button onclick="abrirModalCheckout()" class="w-full py-2 px-3 rounded-lg bg-emerald-500 hover:bg-emerald-600 text-slate-950 font-black text-xs transition">Desbloquear Guía PRO (9 €/mes) →</button>
+            </div>
+          </div>
+
+          <div class="fase-vip-card relative bg-white rounded-2xl p-6 shadow-sm border border-slate-200 flex flex-col justify-between overflow-hidden">
+            <div>
+              <div class="flex items-center justify-between mb-4">
+                <span class="w-10 h-10 rounded-xl bg-slate-900 text-amber-400 font-extrabold flex items-center justify-center text-lg">4</span>
+                <span class="fase-tag-vip text-xs font-semibold text-amber-800 bg-amber-100 px-2.5 py-1 rounded-lg flex items-center gap-1"><i class="fa-solid fa-lock text-[10px]"></i> Solo Miembros PRO</span>
+              </div>
+              <h3 class="text-lg font-bold text-slate-900 mb-2">Firma y Justificante de Registro</h3>
+              <div class="fase-vip-contenido blur-xs sm:blur-[2.5px] select-none opacity-40 pointer-events-none transition-all duration-300">
+                <p class="text-sm text-slate-600 leading-relaxed mb-3">
+                  Tras pagar la tasa debes pulsar <strong>Firmar y Registrar</strong>. Descarga el PDF con sello de tiempo y comprueba en <em>"Mis inscripciones"</em> que el estado figura como <strong>Presentada</strong> (no en borrador).
+                </p>
+              </div>
+            </div>
+            <div class="fase-lock-overlay mt-3 pt-3 border-t border-slate-100 text-center">
+              <button onclick="abrirModalCheckout()" class="w-full py-2 px-3 rounded-lg bg-emerald-500 hover:bg-emerald-600 text-slate-950 font-black text-xs transition">Desbloquear Guía PRO (9 €/mes) →</button>
+            </div>
+          </div>
+
+          <div class="fase-vip-card relative bg-white rounded-2xl p-6 shadow-sm border border-slate-200 flex flex-col justify-between overflow-hidden">
+            <div>
+              <div class="flex items-center justify-between mb-4">
+                <span class="w-10 h-10 rounded-xl bg-slate-900 text-amber-400 font-extrabold flex items-center justify-center text-lg">5</span>
+                <span class="fase-tag-vip text-xs font-semibold text-amber-800 bg-amber-100 px-2.5 py-1 rounded-lg flex items-center gap-1"><i class="fa-solid fa-lock text-[10px]"></i> Solo Miembros PRO</span>
+              </div>
+              <h3 class="text-lg font-bold text-slate-900 mb-2">Listas Provisionales y Subsanación</h3>
+              <div class="fase-vip-contenido blur-xs sm:blur-[2.5px] select-none opacity-40 pointer-events-none transition-all duration-300">
+                <p class="text-sm text-slate-600 leading-relaxed mb-3">
+                  Revisa tu DNI en la lista provisional de admitidos y excluidos. Si apareces excluido por un error de tasa o documento, dispones de <strong>10 días hábiles</strong> para subsanarlo telemáticamente con tu justificante.
+                </p>
+              </div>
+            </div>
+            <div class="fase-lock-overlay mt-3 pt-3 border-t border-slate-100 text-center">
+              <button onclick="abrirModalCheckout()" class="w-full py-2 px-3 rounded-lg bg-emerald-500 hover:bg-emerald-600 text-slate-950 font-black text-xs transition">Desbloquear Guía PRO (9 €/mes) →</button>
+            </div>
+          </div>
+
+          <div class="fase-vip-card relative bg-white rounded-2xl p-6 shadow-sm border border-slate-200 flex flex-col justify-between overflow-hidden">
+            <div>
+              <div class="flex items-center justify-between mb-4">
+                <span class="w-10 h-10 rounded-xl bg-slate-900 text-amber-400 font-extrabold flex items-center justify-center text-lg">6</span>
+                <span class="fase-tag-vip text-xs font-semibold text-amber-800 bg-amber-100 px-2.5 py-1 rounded-lg flex items-center gap-1"><i class="fa-solid fa-lock text-[10px]"></i> Solo Miembros PRO</span>
+              </div>
+              <h3 class="text-lg font-bold text-slate-900 mb-2">Examen, Méritos y Bolsa de Empleo</h3>
+              <div class="fase-vip-contenido blur-xs sm:blur-[2.5px] select-none opacity-40 pointer-events-none transition-all duration-300">
+                <p class="text-sm text-slate-600 leading-relaxed mb-3">
+                  Aunque no obtengas plaza fija, aprobar el primer ejercicio suele incluirte automáticamente en la <strong>bolsa de interinos</strong> para sustituciones y contratos temporales en la Administración.
+                </p>
+              </div>
+            </div>
+            <div class="fase-lock-overlay mt-3 pt-3 border-t border-slate-100 text-center">
+              <button onclick="abrirModalCheckout()" class="w-full py-2 px-3 rounded-lg bg-emerald-500 hover:bg-emerald-600 text-slate-950 font-black text-xs transition">Desbloquear Guía PRO (9 €/mes) →</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SIMULADOR DE EXENCIÓN DE TASAS Y PLAZOS -->
+    <section id="opo-calculadora" class="py-16 lg:py-20 bg-slate-900 text-white">
+      <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center mb-10">
+          <span class="text-amber-400 font-bold text-xs uppercase tracking-wider bg-amber-500/10 border border-amber-500/30 px-3 py-1 rounded-full">Planificador del Opositor</span>
+          <h2 class="text-2xl sm:text-4xl font-extrabold mt-3">Simulador de Tasas, Exenciones y Plazo BOE</h2>
+          <p class="text-slate-300 mt-2 text-sm sm:text-base">Comprueba cuánto pagarías de derechos de examen y calcula la fecha límite estimada (20 días hábiles).</p>
+        </div>
+
+        <div class="bg-slate-800 rounded-3xl p-6 sm:p-8 border border-slate-700 grid grid-cols-1 md:grid-cols-2 gap-8 items-center">
+          <div class="space-y-4">
+            <div>
+              <label for="opo-calc-grupo" class="block text-xs font-bold text-slate-300 mb-1.5">Grupo al que opositas</label>
+              <select id="opo-calc-grupo" onchange="calcularSimuladorOpo()"
+                      class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-emerald-500">
+                <option value="11.66">Grupo C2 / AP (Auxiliar / ESO) — ~11,66 €</option>
+                <option value="15.57">Grupo C1 (Administrativo / Bachiller) — ~15,57 €</option>
+                <option value="23.33">Grupo A2 (Gestión / Grado) — ~23,33 €</option>
+                <option value="31.10">Grupo A1 (Técnico Superior / Grado) — ~31,10 €</option>
+              </select>
+            </div>
+            <div>
+              <label for="opo-calc-situacion" class="block text-xs font-bold text-slate-300 mb-1.5">Situación personal</label>
+              <select id="opo-calc-situacion" onchange="calcularSimuladorOpo()"
+                      class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-emerald-500">
+                <option value="general">General (Pago íntegro 100%)</option>
+                <option value="fam_general">Familia Numerosa Categoría General (50% dto.)</option>
+                <option value="exento_paro">Demandante de empleo (&ge; 1 mes) — Exento 100%</option>
+                <option value="exento_disc">Discapacidad &ge; 33% / Fam. Num. Especial — Exento 100%</option>
+              </select>
+            </div>
+            <div>
+              <label for="opo-calc-fecha" class="block text-xs font-bold text-slate-300 mb-1.5">Fecha de publicación en el BOE</label>
+              <input type="date" id="opo-calc-fecha" onchange="calcularSimuladorOpo()"
+                     class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-emerald-500">
+            </div>
+          </div>
+
+          <div class="bg-slate-900/90 rounded-2xl p-6 border border-slate-700 space-y-4">
+            <div class="flex items-center justify-between border-b border-slate-800 pb-3">
+              <span class="text-xs text-slate-400 font-semibold">Tasa estimada a abonar</span>
+              <span id="opo-res-tasa" class="text-2xl font-black text-emerald-400">11,66 €</span>
+            </div>
+            <div class="flex items-center justify-between border-b border-slate-800 pb-3">
+              <span class="text-xs text-slate-400 font-semibold">Fin estimado (20 días hábiles)</span>
+              <span id="opo-res-fecha" class="text-sm font-bold text-amber-400">-</span>
+            </div>
+            <p id="opo-res-nota" class="text-xs text-slate-300 leading-relaxed">
+              Las tasas orientativas siguen la escala habitual de la AGE. Cada Ayuntamiento o CCAA fija el importe exacto en sus bases.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQS OFICIALES DE OPOSICIONES -->
+    <section id="opo-faq" class="py-16 lg:py-24 max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-10">
+        <span class="text-amber-700 font-bold text-xs uppercase tracking-wider bg-amber-100 px-3 py-1 rounded-full">Dudas Frecuentes</span>
+        <h2 class="text-2xl sm:text-4xl font-extrabold text-slate-900 mt-3">Preguntas Clave sobre Oposiciones y Empleo Público</h2>
+        <p class="text-slate-600 mt-3 text-base max-w-2xl mx-auto">Todo lo que debes tener claro antes de presentar tu instancia en IPS o en la sede de cualquier organismo.</p>
+      </div>
+      <div id="opo-faq-list" class="space-y-3"></div>
+    </section>
+
+  </div><!-- /#vista-oposiciones -->
 
   <!-- ========================================================================= -->
   <!-- MODAL: DETALLES SUBASTA & CARGAS (ANTI-COPIA & RLS VIP) -->
@@ -2137,6 +2467,12 @@
       initMap();
       cargarDatosSubastas();
       cargarDatosEmpleos();
+      const inputFechaOpo = document.getElementById('opo-calc-fecha');
+      if (inputFechaOpo) {
+        inputFechaOpo.value = new Date().toISOString().split('T')[0];
+      }
+      calcularSimuladorOpo();
+      renderizarFaqsOpo();
       actualizarEstadoSuscripcion(suscripcionActiva);
     });
 
@@ -2148,38 +2484,132 @@
 
     window.cambiarModoRadar = function(modo) {
       modoRadarActual = modo === 'empleos' ? 'empleos' : 'subastas';
-      const btnSub = document.getElementById('btn-modo-subastas');
-      const btnEmp = document.getElementById('btn-modo-empleos');
-      const catSub = document.getElementById('filtros-cat-subastas');
-      const catEmp = document.getElementById('filtros-cat-empleos');
-      const statsSub = document.getElementById('stats-subastas');
-      const secSub = document.getElementById('mapa-radar');
-      const secEmp = document.getElementById('seccion-empleos');
-      const hint = document.getElementById('radar-mode-hint');
+
+      const vistaSub = document.getElementById('vista-subastas');
+      const vistaOpo = document.getElementById('vista-oposiciones');
+      const navTabSub = document.getElementById('nav-tab-subastas');
+      const navTabEmp = document.getElementById('nav-tab-empleos');
+      const navLinksSub = document.getElementById('nav-links-subastas');
+      const navLinksEmp = document.getElementById('nav-links-empleos');
+      const movTabSub = document.getElementById('movil-tab-subastas');
+      const movTabEmp = document.getElementById('movil-tab-empleos');
 
       if (modoRadarActual === 'empleos') {
-        btnEmp.className = 'px-3.5 py-1.5 rounded-lg text-xs font-extrabold bg-amber-500 text-slate-950 shadow-xs transition-all flex items-center gap-1.5';
-        btnSub.className = 'px-3.5 py-1.5 rounded-lg text-xs font-bold text-slate-300 hover:text-white transition-all flex items-center gap-1.5';
-        catSub?.classList.add('hidden');
-        catEmp?.classList.remove('hidden');
-        statsSub?.classList.add('hidden');
-        secSub?.classList.add('hidden');
-        secEmp?.classList.remove('hidden');
-        if (hint) hint.textContent = 'Oposiciones, bolsas de empleo y plazas públicas del BOE diario';
+        vistaSub?.classList.add('hidden');
+        vistaOpo?.classList.remove('hidden');
+        navLinksSub?.classList.add('hidden');
+        navLinksEmp?.classList.remove('hidden');
+
+        if (navTabEmp) navTabEmp.className = 'px-3 py-1.5 rounded-lg text-xs font-extrabold bg-amber-500 text-slate-950 shadow-xs transition-all flex items-center gap-1.5';
+        if (navTabSub) navTabSub.className = 'px-3 py-1.5 rounded-lg text-xs font-bold text-slate-600 hover:text-slate-900 transition-all flex items-center gap-1.5';
+        if (movTabEmp) movTabEmp.className = 'px-2.5 py-1 rounded-md text-[11px] font-extrabold bg-amber-500 text-slate-950 transition';
+        if (movTabSub) movTabSub.className = 'px-2.5 py-1 rounded-md text-[11px] font-bold text-slate-300 transition';
+
+        window.scrollTo({ top: 0, behavior: 'smooth' });
       } else {
-        btnSub.className = 'px-3.5 py-1.5 rounded-lg text-xs font-extrabold bg-emerald-500 text-slate-950 shadow-xs transition-all flex items-center gap-1.5';
-        btnEmp.className = 'px-3.5 py-1.5 rounded-lg text-xs font-bold text-slate-300 hover:text-white transition-all flex items-center gap-1.5';
-        catEmp?.classList.add('hidden');
-        catSub?.classList.remove('hidden');
-        statsSub?.classList.remove('hidden');
-        secSub?.classList.remove('hidden');
-        secEmp?.classList.add('hidden');
-        if (hint) hint.textContent = 'Subastas judiciales y administrativas verificadas en mapa';
+        vistaOpo?.classList.add('hidden');
+        vistaSub?.classList.remove('hidden');
+        navLinksEmp?.classList.add('hidden');
+        navLinksSub?.classList.remove('hidden');
+
+        if (navTabSub) navTabSub.className = 'px-3 py-1.5 rounded-lg text-xs font-extrabold bg-caza-pizarra text-white shadow-xs transition-all flex items-center gap-1.5';
+        if (navTabEmp) navTabEmp.className = 'px-3 py-1.5 rounded-lg text-xs font-bold text-slate-600 hover:text-slate-900 transition-all flex items-center gap-1.5';
+        if (movTabSub) movTabSub.className = 'px-2.5 py-1 rounded-md text-[11px] font-extrabold bg-emerald-500 text-slate-950 transition';
+        if (movTabEmp) movTabEmp.className = 'px-2.5 py-1 rounded-md text-[11px] font-bold text-slate-300 transition';
+
+        window.scrollTo({ top: 0, behavior: 'smooth' });
         if (window.cazaMap) {
-          setTimeout(() => window.cazaMap.invalidateSize(), 150);
+          setTimeout(() => window.cazaMap.invalidateSize(), 180);
         }
       }
     };
+
+    window.calcularSimuladorOpo = function() {
+      const base = parseFloat(document.getElementById('opo-calc-grupo')?.value || '11.66');
+      const situacion = document.getElementById('opo-calc-situacion')?.value || 'general';
+      const fechaInput = document.getElementById('opo-calc-fecha')?.value;
+
+      let tasa = base;
+      let nota = 'Tasa orientativa según baremo general de la AGE. Cada convocatoria fija el importe exacto en sus bases.';
+
+      if (situacion === 'fam_general') {
+        tasa = base * 0.5;
+        nota = 'Bonificación del 50% por Familia Numerosa de categoría general. Recuerda aportar el título en vigor si la plataforma no lo valida automáticamente.';
+      } else if (situacion === 'exento_paro') {
+        tasa = 0;
+        nota = 'Exención del 100%: debes haber figurado como demandante de empleo al menos 1 mes antes de la convocatoria sin haber rechazado ofertas ni cursos.';
+      } else if (situacion === 'exento_disc') {
+        tasa = 0;
+        nota = 'Exención del 100% para personas con discapacidad igual o superior al 33% o Familia Numerosa de categoría especial.';
+      }
+
+      const resTasa = document.getElementById('opo-res-tasa');
+      const resFecha = document.getElementById('opo-res-fecha');
+      const resNota = document.getElementById('opo-res-nota');
+
+      if (resTasa) {
+        resTasa.textContent = tasa === 0 ? '0,00 € (EXENTO)' : `${tasa.toFixed(2).replace('.', ',')} €`;
+      }
+      if (resNota) {
+        resNota.textContent = nota;
+      }
+
+      if (resFecha && fechaInput) {
+        const fecha = new Date(fechaInput + 'T12:00:00');
+        let habiles = 0;
+        while (habiles < 20) {
+          fecha.setDate(fecha.getDate() + 1);
+          const dia = fecha.getDay();
+          if (dia !== 0 && dia !== 6) habiles++;
+        }
+        resFecha.textContent = fecha.toLocaleDateString('es-ES', { day: '2-digit', month: 'short', year: 'numeric' }) + ' (aprox.)';
+      }
+    };
+
+    function renderizarFaqsOpo() {
+      const cont = document.getElementById('opo-faq-list');
+      if (!cont) return;
+
+      const faqsOpo = [
+        {
+          q: '¿Cuál es la diferencia entre Oposición, Concurso-Oposición y Concurso?',
+          a: 'En la <strong>Oposición</strong> solo cuenta la nota de los exámenes (ideal si partes de cero). En el <strong>Concurso-Oposición</strong> se suma la nota del examen más los méritos (experiencia previa y cursos). En el <strong>Concurso</strong> únicamente se valoran méritos sin examen.'
+        },
+        {
+          q: '¿Qué es el código NRC al pagar las tasas de examen?',
+          a: 'El NRC (Número de Referencia Completo) es el código de 22 caracteres que genera la Agencia Tributaria al abonar la tasa con tarjeta, Bizum o cargo en cuenta. Es tu justificante legal de pago y debes completar la firma final de la solicitud tras obtenerlo.'
+        },
+        {
+          q: '¿Cómo funciona la exención de tasas si estoy en paro?',
+          a: 'Debes llevar inscrito como demandante de empleo al menos un mes antes de la fecha de publicación de la convocatoria, no haber rechazado ofertas de empleo adecuado ni acciones formativas y no superar el límite de rentas (SMI). Si autorizas la consulta telemática en IPS, suele validarse solo.'
+        },
+        {
+          q: '¿Qué pasa si aparezco en la lista provisional como excluido?',
+          a: 'No pierdes la oposición: la Administración abre un plazo de <strong>10 días hábiles</strong> para subsanar el error (aportar título, justificante de tasa NRC o certificado de exención) a través del mismo portal electrónico.'
+        },
+        {
+          q: '¿Puedo presentarme a oposiciones de otra Comunidad Autónoma o Ayuntamiento?',
+          a: 'Sí. En España cualquier ciudadano que cumpla los requisitos generales del TREBEP puede presentarse a convocatorias estatales, autonómicas o locales de cualquier provincia (teniendo en cuenta el requisito de lengua cooficial si las bases de esa comunidad así lo exigen).'
+        },
+        {
+          q: '¿Qué son las bolsas de empleo o de interinos?',
+          a: 'Son listas de reserva que muchas Administraciones forman con quienes aprueban al menos el primer examen (o mediante concurso de méritos) para cubrir vacantes temporales, bajas o sustituciones de forma rápida.'
+        }
+      ];
+
+      cont.innerHTML = faqsOpo.map((item, idx) => `
+        <div class="bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-2xs">
+          <button type="button" onclick="this.nextElementSibling.classList.toggle('hidden'); this.querySelector('i').classList.toggle('rotate-180');"
+                  class="w-full px-5 py-4 text-left flex items-center justify-between gap-3 hover:bg-slate-50 transition">
+            <span class="text-xs sm:text-sm font-bold text-slate-900">${idx + 1}. ${item.q}</span>
+            <i class="fa-solid fa-chevron-down text-slate-400 text-xs transition-transform"></i>
+          </button>
+          <div class="hidden px-5 pb-4 text-xs sm:text-sm text-slate-600 leading-relaxed border-t border-slate-100 pt-3">
+            ${item.a}
+          </div>
+        </div>
+      `).join('');
+    }
 
     async function cargarDatosEmpleos() {
       let datos = [];
@@ -3200,7 +3630,7 @@
           agregarMensaje('bot', `
             <p><strong>Radar de Empleo Público y Oposiciones:</strong></p>
             <p>Actualmente hay <strong>${totalEmp} convocatorias oficiales</strong> cargadas en el radar (${sinReq} de grupo C2 o sin requisitos de titulación superior).</p>
-            <button type="button" onclick="cambiarModoRadar('empleos'); document.getElementById('categorias')?.scrollIntoView({ behavior: 'smooth' });"
+            <button type="button" onclick="cambiarModoRadar('empleos');"
                     class="w-full mt-2 py-2 px-3 rounded-xl bg-amber-500 hover:bg-amber-600 text-slate-950 font-bold text-xs shadow-xs transition text-center">
               💼 Ver Empleo y Oposiciones →
             </button>
