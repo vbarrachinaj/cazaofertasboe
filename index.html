@@ -202,13 +202,18 @@
           </div>
 
           <!-- Usuario Autenticado -->
-          <div id="user-profile-bar" class="hidden items-center gap-2">
-            <div class="text-right hidden sm:block">
-              <div id="user-email-display" class="text-xs font-bold text-slate-900">usuario@ejemplo.com</div>
-              <div id="user-status-display" class="text-[10px] text-emerald-600 font-semibold flex items-center justify-end gap-1">
-                <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span> Suscriptor PRO
+          <div id="user-profile-bar" class="hidden items-center gap-1.5 sm:gap-2">
+            <button type="button" onclick="abrirModalMiCuenta()" title="Mi Cuenta y Suscripción"
+                    class="flex items-center gap-2 px-2.5 py-1.5 rounded-xl hover:bg-slate-100 transition text-right">
+              <div class="hidden sm:block">
+                <div id="user-email-display" class="text-xs font-bold text-slate-900">usuario@ejemplo.com</div>
+                <div id="user-status-display" class="text-[10px] text-emerald-600 font-semibold flex items-center justify-end gap-1">
+                  <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span> Suscriptor PRO
+                </div>
               </div>
-            </div>
+              <span class="sm:hidden text-xs font-bold text-slate-800">Mi Cuenta</span>
+              <i class="fa-solid fa-circle-user text-slate-600 text-base"></i>
+            </button>
             <button onclick="cerrarSesion()" title="Cerrar sesión" 
                     class="p-2 text-slate-400 hover:text-rose-600 rounded-xl hover:bg-slate-100 transition-colors">
               <i class="fa-solid fa-arrow-right-from-bracket"></i>
@@ -1661,16 +1666,18 @@
         Paso 1 de 2: Inicia sesión o regístrate gratis para vincular tu suscripción PRO a tu cuenta (PC y móvil).
       </div>
 
-      <button type="button" onclick="iniciarSesionGoogle()"
-              class="w-full py-2.5 px-4 rounded-xl bg-white hover:bg-slate-50 text-slate-700 font-bold text-xs border border-slate-300 shadow-2xs transition-all flex items-center justify-center gap-2 mb-4">
-        <svg class="w-4 h-4" viewBox="0 0 24 24"><path fill="#EA4335" d="M12 5c1.6 0 3 .6 4.1 1.6l3.1-3.1C17.3 1.7 14.8 1 12 1 7.4 1 3.5 3.6 1.6 7.4l3.7 2.8C6.2 7.2 8.9 5 12 5z"/><path fill="#4285F4" d="M23.5 12.3c0-.8-.1-1.6-.2-2.3H12v4.5h6.5c-.3 1.5-1.1 2.8-2.4 3.6l3.7 2.9c2.2-2 3.7-5 3.7-8.7z"/><path fill="#FBBC05" d="M5.3 14.8c-.2-.8-.4-1.6-.4-2.5s.2-1.7.4-2.5L1.6 7C.6 9 0 11.2 0 13.5s.6 4.5 1.6 6.5l3.7-2.8z"/><path fill="#34A853" d="M12 24c3.2 0 6-1.1 8-3l-3.7-2.9c-1.1.7-2.5 1.2-4.3 1.2-3.1 0-5.8-2.1-6.7-5l-3.7 2.8C3.5 21.4 7.4 24 12 24z"/></svg>
-        <span>Continuar con Google</span>
-      </button>
+      <div id="auth-oauth-block">
+        <button type="button" onclick="iniciarSesionGoogle()"
+                class="w-full py-2.5 px-4 rounded-xl bg-white hover:bg-slate-50 text-slate-700 font-bold text-xs border border-slate-300 shadow-2xs transition-all flex items-center justify-center gap-2 mb-4">
+          <svg class="w-4 h-4" viewBox="0 0 24 24"><path fill="#EA4335" d="M12 5c1.6 0 3 .6 4.1 1.6l3.1-3.1C17.3 1.7 14.8 1 12 1 7.4 1 3.5 3.6 1.6 7.4l3.7 2.8C6.2 7.2 8.9 5 12 5z"/><path fill="#4285F4" d="M23.5 12.3c0-.8-.1-1.6-.2-2.3H12v4.5h6.5c-.3 1.5-1.1 2.8-2.4 3.6l3.7 2.9c2.2-2 3.7-5 3.7-8.7z"/><path fill="#FBBC05" d="M5.3 14.8c-.2-.8-.4-1.6-.4-2.5s.2-1.7.4-2.5L1.6 7C.6 9 0 11.2 0 13.5s.6 4.5 1.6 6.5l3.7-2.8z"/><path fill="#34A853" d="M12 24c3.2 0 6-1.1 8-3l-3.7-2.9c-1.1.7-2.5 1.2-4.3 1.2-3.1 0-5.8-2.1-6.7-5l-3.7 2.8C3.5 21.4 7.4 24 12 24z"/></svg>
+          <span>Continuar con Google</span>
+        </button>
 
-      <div class="relative flex py-1.5 items-center mb-3">
-        <div class="flex-grow border-t border-slate-200"></div>
-        <span class="shrink mx-3 text-[10px] uppercase font-bold text-slate-400">o con tu correo</span>
-        <div class="flex-grow border-t border-slate-200"></div>
+        <div class="relative flex py-1.5 items-center mb-3">
+          <div class="flex-grow border-t border-slate-200"></div>
+          <span class="shrink mx-3 text-[10px] uppercase font-bold text-slate-400">o con tu correo</span>
+          <div class="flex-grow border-t border-slate-200"></div>
+        </div>
       </div>
 
       <form id="auth-form" onsubmit="ejecutarAuth(event)" class="space-y-3.5">
@@ -1680,14 +1687,29 @@
                  class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2.5 text-xs sm:text-sm focus:outline-none focus:border-emerald-500">
         </div>
 
-        <div>
-          <label class="block text-xs font-bold text-slate-700 mb-1">Contraseña (mín. 6 caracteres)</label>
-          <input type="password" id="auth-password" required minlength="6" placeholder="••••••••"
-                 class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2.5 text-xs sm:text-sm focus:outline-none focus:border-emerald-500">
+        <div id="auth-password-group">
+          <div class="flex items-center justify-between mb-1">
+            <label class="block text-xs font-bold text-slate-700">Contraseña (mín. 6 caracteres)</label>
+            <button type="button" id="auth-forgot-btn" onclick="activarModoRecuperacion()" class="text-[11px] font-semibold text-emerald-600 hover:underline">
+              ¿Olvidaste tu contraseña?
+            </button>
+          </div>
+          <div class="relative">
+            <input type="password" id="auth-password" required minlength="6" placeholder="••••••••"
+                   class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2.5 pr-10 text-xs sm:text-sm focus:outline-none focus:border-emerald-500">
+            <button type="button" onclick="toggleVerPassword('auth-password', this)" aria-label="Mostrar contraseña"
+                    class="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 text-xs">
+              <i class="fa-solid fa-eye"></i>
+            </button>
+          </div>
         </div>
 
         <div id="auth-error" class="hidden text-xs text-rose-600 bg-rose-50 p-2.5 rounded-xl border border-rose-200"></div>
         <div id="auth-info" class="hidden text-xs text-emerald-700 bg-emerald-50 p-2.5 rounded-xl border border-emerald-200"></div>
+        <button type="button" id="auth-resend-btn" onclick="reenviarVerificacionEmail()"
+                class="hidden w-full py-2 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border border-emerald-200 font-bold text-xs transition">
+          Reenviar correo de confirmación
+        </button>
 
         <button type="submit" id="auth-submit-btn"
                 class="w-full py-2.5 rounded-xl bg-caza-pizarra hover:bg-slate-800 text-white font-bold text-xs shadow-md transition-all">
@@ -1702,6 +1724,82 @@
         </button>
       </div>
 
+    </div>
+  </div>
+
+  <!-- ========================================================================= -->
+  <!-- MODAL: MI CUENTA (ESTADO PRO, GESTIÓN SUSCRIPCIÓN Y CAMBIO DE CONTRASEÑA) -->
+  <!-- ========================================================================= -->
+  <div id="modal-mi-cuenta" class="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 bg-slate-900/80 backdrop-blur-xs hidden">
+    <div class="bg-white rounded-3xl max-w-md w-full p-6 sm:p-8 shadow-2xl border border-slate-200 relative max-h-[92vh] overflow-y-auto">
+      <button type="button" onclick="cerrarModalMiCuenta()" aria-label="Cerrar"
+              class="absolute top-4 right-4 text-slate-400 hover:text-slate-600 w-8 h-8 rounded-full bg-slate-100 flex items-center justify-center">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+
+      <div class="text-center mb-5">
+        <div class="w-12 h-12 rounded-2xl bg-slate-900 text-emerald-400 mx-auto flex items-center justify-center mb-3">
+          <i class="fa-solid fa-id-card text-xl"></i>
+        </div>
+        <h3 class="text-lg font-black text-caza-pizarra">Mi Cuenta</h3>
+        <p id="cuenta-email" class="text-xs text-slate-500 mt-1">usuario@ejemplo.com</p>
+      </div>
+
+      <div class="bg-slate-50 p-4 rounded-2xl border border-slate-200 space-y-2.5 text-xs mb-5">
+        <div class="flex items-center justify-between">
+          <span class="text-slate-500 font-semibold">Método de acceso:</span>
+          <span id="cuenta-proveedor" class="font-bold text-slate-800">Correo y Contraseña</span>
+        </div>
+        <div class="flex items-center justify-between">
+          <span class="text-slate-500 font-semibold">Suscripción:</span>
+          <span id="cuenta-estado-badge" class="px-2.5 py-0.5 rounded-full font-extrabold bg-slate-200 text-slate-700">Cuenta Gratuita</span>
+        </div>
+      </div>
+
+      <div id="cuenta-acciones-pro" class="mb-5"></div>
+
+      <div class="border-t border-slate-100 pt-4">
+        <h4 class="text-xs font-extrabold text-slate-800 uppercase tracking-wider mb-3">Cambiar o Establecer Contraseña</h4>
+        <form id="form-change-password" onsubmit="cambiarPasswordUsuario(event)" class="space-y-3">
+          <div class="relative">
+            <input type="password" id="new-pass-input" required minlength="6" placeholder="Nueva contraseña (mín. 6 caracteres)"
+                   class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2.5 pr-10 text-xs focus:outline-none focus:border-emerald-500">
+            <button type="button" onclick="toggleVerPassword('new-pass-input', this)"
+                    class="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 text-xs">
+              <i class="fa-solid fa-eye"></i>
+            </button>
+          </div>
+          <div id="change-pass-feedback" class="hidden text-xs p-2.5 rounded-xl border"></div>
+          <button type="submit" id="change-pass-btn"
+                  class="w-full py-2.5 rounded-xl bg-caza-pizarra hover:bg-slate-800 text-white font-bold text-xs transition">
+            Guardar Nueva Contraseña
+          </button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================================= -->
+  <!-- MODAL: ESTABLECER NUEVA CONTRASEÑA (TRAS ENLACE DE RECUPERACIÓN) -->
+  <!-- ========================================================================= -->
+  <div id="modal-new-password" class="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 bg-slate-900/80 backdrop-blur-xs hidden">
+    <div class="bg-white rounded-3xl max-w-sm w-full p-6 sm:p-8 shadow-2xl border border-slate-200 relative">
+      <div class="text-center mb-5">
+        <div class="w-12 h-12 rounded-2xl bg-slate-900 text-amber-400 mx-auto flex items-center justify-center mb-3">
+          <i class="fa-solid fa-key text-xl"></i>
+        </div>
+        <h3 class="text-lg font-black text-caza-pizarra">Nueva Contraseña</h3>
+        <p class="text-xs text-slate-500 mt-1">Introduce tu nueva contraseña para acceder a CazaOfertasBOE</p>
+      </div>
+      <form onsubmit="guardarPasswordRecuperada(event)" class="space-y-3.5">
+        <input type="password" id="recovery-pass-input" required minlength="6" placeholder="Mínimo 6 caracteres"
+               class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2.5 text-xs sm:text-sm focus:outline-none focus:border-emerald-500">
+        <div id="recovery-pass-feedback" class="hidden text-xs p-2.5 rounded-xl border"></div>
+        <button type="submit" id="recovery-pass-btn"
+                class="w-full py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-600 text-slate-950 font-black text-xs transition">
+          Actualizar Contraseña y Entrar
+        </button>
+      </form>
     </div>
   </div>
 
@@ -2430,8 +2528,20 @@
       document.getElementById('modal-checkout')?.classList.add('hidden');
     }
 
+    let ultimoEmailRegistro = '';
+
+    window.toggleVerPassword = function(inputId, btn) {
+      const inp = document.getElementById(inputId);
+      if (!inp) return;
+      const esPass = inp.type === 'password';
+      inp.type = esPass ? 'text' : 'password';
+      if (btn) {
+        btn.innerHTML = esPass ? '<i class="fa-solid fa-eye-slash"></i>' : '<i class="fa-solid fa-eye"></i>';
+      }
+    };
+
     function abrirModalAuth(modo = 'login', desdeCheckout = false) {
-      modoAuth = modo === 'register' ? 'register' : 'login';
+      modoAuth = (modo === 'register' || modo === 'recovery') ? modo : 'login';
       if (!desdeCheckout) pendienteIrACheckout = false;
 
       const notice = document.getElementById('auth-checkout-notice');
@@ -2443,6 +2553,7 @@
       actualizarUIModalAuth();
       document.getElementById('auth-error')?.classList.add('hidden');
       document.getElementById('auth-info')?.classList.add('hidden');
+      document.getElementById('auth-resend-btn')?.classList.add('hidden');
       document.getElementById('modal-auth')?.classList.remove('hidden');
     }
 
@@ -2452,28 +2563,61 @@
     }
 
     window.alternarModoAuth = function() {
-      modoAuth = modoAuth === 'login' ? 'register' : 'login';
+      modoAuth = (modoAuth === 'login') ? 'register' : 'login';
       document.getElementById('auth-error')?.classList.add('hidden');
       document.getElementById('auth-info')?.classList.add('hidden');
+      document.getElementById('auth-resend-btn')?.classList.add('hidden');
+      actualizarUIModalAuth();
+    };
+
+    window.activarModoRecuperacion = function() {
+      modoAuth = 'recovery';
+      document.getElementById('auth-error')?.classList.add('hidden');
+      document.getElementById('auth-info')?.classList.add('hidden');
+      document.getElementById('auth-resend-btn')?.classList.add('hidden');
       actualizarUIModalAuth();
     };
 
     function actualizarUIModalAuth() {
       const title = document.getElementById('auth-title');
+      const subtitle = document.getElementById('auth-subtitle');
       const btn = document.getElementById('auth-submit-btn');
       const toggleText = document.getElementById('auth-toggle-text');
       const toggleBtn = document.getElementById('auth-toggle-btn');
+      const passGroup = document.getElementById('auth-password-group');
+      const passInput = document.getElementById('auth-password');
+      const forgotBtn = document.getElementById('auth-forgot-btn');
+      const oauthBlock = document.getElementById('auth-oauth-block');
 
-      if (modoAuth === 'register') {
+      if (modoAuth === 'recovery') {
+        if (title) title.textContent = 'Recuperar Contraseña';
+        if (subtitle) subtitle.textContent = 'Te enviaremos un enlace seguro a tu correo para restablecerla';
+        if (btn) btn.textContent = 'Enviar enlace de recuperación';
+        if (toggleText) toggleText.textContent = '¿Ya la recuerdas?';
+        if (toggleBtn) toggleBtn.textContent = 'Volver a iniciar sesión';
+        passGroup?.classList.add('hidden');
+        if (passInput) passInput.required = false;
+        oauthBlock?.classList.add('hidden');
+      } else if (modoAuth === 'register') {
         if (title) title.textContent = 'Crear Cuenta Gratis';
+        if (subtitle) subtitle.textContent = 'Accede desde cualquier dispositivo a tu cuenta y Plan PRO';
         if (btn) btn.textContent = 'Registrarme y Continuar';
         if (toggleText) toggleText.textContent = '¿Ya tienes cuenta?';
         if (toggleBtn) toggleBtn.textContent = 'Inicia sesión';
+        passGroup?.classList.remove('hidden');
+        if (passInput) passInput.required = true;
+        forgotBtn?.classList.add('hidden');
+        oauthBlock?.classList.remove('hidden');
       } else {
         if (title) title.textContent = 'Iniciar Sesión';
+        if (subtitle) subtitle.textContent = 'Accede desde cualquier dispositivo a tu cuenta y Plan PRO';
         if (btn) btn.textContent = 'Acceder';
         if (toggleText) toggleText.textContent = '¿No tienes cuenta?';
         if (toggleBtn) toggleBtn.textContent = 'Regístrate gratis';
+        passGroup?.classList.remove('hidden');
+        if (passInput) passInput.required = true;
+        forgotBtn?.classList.remove('hidden');
+        oauthBlock?.classList.remove('hidden');
       }
     }
 
@@ -2507,20 +2651,39 @@
       const password = document.getElementById('auth-password')?.value;
       const errBox = document.getElementById('auth-error');
       const infoBox = document.getElementById('auth-info');
+      const resendBtn = document.getElementById('auth-resend-btn');
       const btn = document.getElementById('auth-submit-btn');
 
       errBox?.classList.add('hidden');
       infoBox?.classList.add('hidden');
+      resendBtn?.classList.add('hidden');
 
-      if (!email || !password) return;
+      if (!email) return;
+      if (modoAuth !== 'recovery' && !password) return;
 
       btn.disabled = true;
       const textoOriginal = btn.textContent;
       btn.textContent = 'Procesando...';
 
       try {
-        if (modoAuth === 'register') {
-          const { data, error } = await supabaseClient.auth.signUp({ email, password });
+        if (modoAuth === 'recovery') {
+          const { error } = await supabaseClient.auth.resetPasswordForEmail(email, {
+            redirectTo: window.location.origin + window.location.pathname
+          });
+          if (error) throw error;
+          if (infoBox) {
+            infoBox.textContent = '¡Listo! Revisa tu bandeja de entrada (y spam) y haz clic en el enlace para elegir tu nueva contraseña.';
+            infoBox.classList.remove('hidden');
+          }
+        } else if (modoAuth === 'register') {
+          ultimoEmailRegistro = email;
+          const { data, error } = await supabaseClient.auth.signUp({
+            email,
+            password,
+            options: {
+              emailRedirectTo: window.location.origin + window.location.pathname
+            }
+          });
           if (error) throw error;
 
           if (data?.session) {
@@ -2529,8 +2692,9 @@
             cerrarModalAuth();
             if (irCheckout) abrirModalCheckout();
           } else if (infoBox) {
-            infoBox.textContent = '¡Cuenta creada! Revisa tu correo para confirmar el registro y luego inicia sesión.';
+            infoBox.textContent = '¡Cuenta creada! Revisa tu correo para confirmar tu email y activar tu cuenta.';
             infoBox.classList.remove('hidden');
+            resendBtn?.classList.remove('hidden');
           }
         } else {
           const { data, error } = await supabaseClient.auth.signInWithPassword({ email, password });
@@ -2547,12 +2711,156 @@
         }
       } catch (err) {
         if (errBox) {
-          errBox.textContent = err.message || 'Credenciales incorrectas o error al autenticar.';
+          let msg = err.message || 'Error al autenticar.';
+          if (msg.includes('Invalid login credentials')) msg = 'Correo o contraseña incorrectos.';
+          else if (msg.includes('Email not confirmed')) {
+            msg = 'Debes confirmar tu correo electrónico antes de entrar. Revisa tu bandeja de entrada.';
+            ultimoEmailRegistro = email;
+            resendBtn?.classList.remove('hidden');
+          } else if (msg.includes('User already registered')) {
+            msg = 'Este correo ya está registrado. Prueba a iniciar sesión o recuperar tu contraseña.';
+          }
+          errBox.textContent = msg;
           errBox.classList.remove('hidden');
         }
       } finally {
         btn.disabled = false;
         btn.textContent = textoOriginal;
+      }
+    };
+
+    window.reenviarVerificacionEmail = async function() {
+      const email = ultimoEmailRegistro || document.getElementById('auth-email')?.value.trim();
+      const infoBox = document.getElementById('auth-info');
+      const errBox = document.getElementById('auth-error');
+      if (!supabaseClient || !email) return;
+      try {
+        const { error } = await supabaseClient.auth.resend({
+          type: 'signup',
+          email: email,
+          options: { emailRedirectTo: window.location.origin + window.location.pathname }
+        });
+        if (error) throw error;
+        if (infoBox) {
+          infoBox.textContent = `Correo de confirmación reenviado a ${email}.`;
+          infoBox.classList.remove('hidden');
+        }
+        errBox?.classList.add('hidden');
+      } catch (err) {
+        if (errBox) {
+          errBox.textContent = err.message || 'No se pudo reenviar el correo.';
+          errBox.classList.remove('hidden');
+        }
+      }
+    };
+
+    window.abrirModalMiCuenta = function() {
+      if (!usuarioActual) {
+        abrirModalAuth('login');
+        return;
+      }
+      const emailEl = document.getElementById('cuenta-email');
+      const provEl = document.getElementById('cuenta-proveedor');
+      const badgeEl = document.getElementById('cuenta-estado-badge');
+      const accionesEl = document.getElementById('cuenta-acciones-pro');
+      const feedbackEl = document.getElementById('change-pass-feedback');
+
+      if (emailEl) emailEl.textContent = usuarioActual.email || '';
+      const proveedor = usuarioActual.app_metadata?.provider === 'google' ? 'Google' : 'Correo y Contraseña';
+      if (provEl) provEl.textContent = proveedor;
+      if (feedbackEl) feedbackEl.classList.add('hidden');
+
+      if (badgeEl) {
+        if (window.suscripcionActiva) {
+          badgeEl.textContent = 'Suscriptor PRO (5,99 €/mes)';
+          badgeEl.className = 'px-2.5 py-0.5 rounded-full font-extrabold bg-emerald-100 text-emerald-800';
+        } else {
+          badgeEl.textContent = 'Cuenta Gratuita';
+          badgeEl.className = 'px-2.5 py-0.5 rounded-full font-extrabold bg-slate-200 text-slate-700';
+        }
+      }
+
+      if (accionesEl) {
+        if (window.suscripcionActiva) {
+          accionesEl.innerHTML = `
+            <button type="button" onclick="cerrarModalMiCuenta(); abrirModalContacto('Consulta Plan PRO 5,99 €');"
+                    class="w-full py-2.5 px-4 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold text-xs transition flex items-center justify-center gap-2">
+              <i class="fa-solid fa-file-invoice text-emerald-600"></i>
+              <span>Gestionar o cancelar suscripción PRO</span>
+            </button>
+          `;
+        } else {
+          accionesEl.innerHTML = `
+            <button type="button" onclick="cerrarModalMiCuenta(); abrirModalCheckout();"
+                    class="w-full py-2.5 px-4 rounded-xl bg-gradient-to-r from-caza-verde to-emerald-600 hover:from-emerald-600 hover:to-emerald-700 text-white font-extrabold text-xs shadow-md transition">
+              Activar Acceso PRO (5,99 €/mes) →
+            </button>
+          `;
+        }
+      }
+
+      document.getElementById('modal-mi-cuenta')?.classList.remove('hidden');
+    };
+
+    window.cerrarModalMiCuenta = function() {
+      document.getElementById('modal-mi-cuenta')?.classList.add('hidden');
+    };
+
+    window.cambiarPasswordUsuario = async function(event) {
+      event.preventDefault();
+      if (!supabaseClient) return;
+      const newPass = document.getElementById('new-pass-input')?.value;
+      const feedback = document.getElementById('change-pass-feedback');
+      const btn = document.getElementById('change-pass-btn');
+      if (!newPass || newPass.length < 6) return;
+
+      btn.disabled = true;
+      btn.textContent = 'Guardando...';
+      try {
+        const { error } = await supabaseClient.auth.updateUser({ password: newPass });
+        if (error) throw error;
+        document.getElementById('form-change-password')?.reset();
+        if (feedback) {
+          feedback.textContent = '¡Contraseña actualizada correctamente!';
+          feedback.className = 'text-xs p-2.5 rounded-xl border bg-emerald-50 text-emerald-700 border-emerald-200';
+          feedback.classList.remove('hidden');
+        }
+      } catch (err) {
+        if (feedback) {
+          feedback.textContent = err.message || 'Error al actualizar la contraseña.';
+          feedback.className = 'text-xs p-2.5 rounded-xl border bg-rose-50 text-rose-700 border-rose-200';
+          feedback.classList.remove('hidden');
+        }
+      } finally {
+        btn.disabled = false;
+        btn.textContent = 'Guardar Nueva Contraseña';
+      }
+    };
+
+    window.guardarPasswordRecuperada = async function(event) {
+      event.preventDefault();
+      if (!supabaseClient) return;
+      const newPass = document.getElementById('recovery-pass-input')?.value;
+      const feedback = document.getElementById('recovery-pass-feedback');
+      const btn = document.getElementById('recovery-pass-btn');
+      if (!newPass || newPass.length < 6) return;
+
+      btn.disabled = true;
+      btn.textContent = 'Actualizando...';
+      try {
+        const { error } = await supabaseClient.auth.updateUser({ password: newPass });
+        if (error) throw error;
+        document.getElementById('modal-new-password')?.classList.add('hidden');
+        alert('¡Tu contraseña ha sido actualizada! Ya estás conectado con tu cuenta.');
+      } catch (err) {
+        if (feedback) {
+          feedback.textContent = err.message || 'No se pudo actualizar la contraseña.';
+          feedback.className = 'text-xs p-2.5 rounded-xl border bg-rose-50 text-rose-700 border-rose-200';
+          feedback.classList.remove('hidden');
+        }
+      } finally {
+        btn.disabled = false;
+        btn.textContent = 'Actualizar Contraseña y Entrar';
       }
     };
 
@@ -2635,7 +2943,10 @@
       try {
         const { data } = await supabaseClient.auth.getSession();
         await sincronizarEstadoUsuario(data?.session || null);
-        supabaseClient.auth.onAuthStateChange(async (_event, session) => {
+        supabaseClient.auth.onAuthStateChange(async (event, session) => {
+          if (event === 'PASSWORD_RECOVERY') {
+            document.getElementById('modal-new-password')?.classList.remove('hidden');
+          }
           await sincronizarEstadoUsuario(session);
         });
       } catch (err) {
