@@ -187,8 +187,12 @@
           <!-- Controles de Usuario Supabase Auth -->
           <div id="auth-container" class="flex items-center gap-1.5 sm:gap-2">
             <button onclick="abrirModalAuth('login')" 
-                    class="text-xs font-semibold text-slate-600 hover:text-slate-900 px-2 sm:px-3 py-1.5 sm:py-2 rounded-xl hover:bg-slate-100 transition-colors">
+                    class="text-xs font-semibold text-slate-600 hover:text-slate-900 px-2 sm:px-2.5 py-1.5 sm:py-2 rounded-xl hover:bg-slate-100 transition-colors">
               Iniciar Sesión
+            </button>
+            <button onclick="abrirModalAuth('register')" 
+                    class="hidden sm:inline-flex text-xs font-bold text-emerald-700 bg-emerald-50 hover:bg-emerald-100 border border-emerald-200 px-2.5 py-1.5 rounded-xl transition-colors">
+              Crear Cuenta
             </button>
             <button onclick="abrirModalCheckout()" 
                     class="btn-acceso-pro bg-gradient-to-r from-caza-verde to-emerald-600 hover:from-emerald-600 hover:to-emerald-700 text-white text-xs font-bold px-3 py-1.5 sm:px-3.5 sm:py-2 rounded-xl shadow-sm hover:shadow transition-all flex items-center gap-1.5">
@@ -1648,18 +1652,32 @@
   <!-- MODAL: SUPABASE AUTH (LOGIN / REGISTRO) -->
   <!-- ========================================================================= -->
   <div id="modal-auth" class="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 bg-slate-900/80 backdrop-blur-xs hidden">
-    <div class="bg-white rounded-3xl max-w-sm w-full p-6 sm:p-8 shadow-2xl border border-slate-200 relative">
+    <div class="bg-white rounded-3xl max-w-sm w-full p-5 sm:p-7 shadow-2xl border border-slate-200 relative max-h-[94vh] overflow-y-auto">
       
-      <button onclick="cerrarModalAuth()" class="absolute top-4 right-4 text-slate-400 hover:text-slate-600 w-8 h-8 rounded-full bg-slate-100 flex items-center justify-center">
+      <button onclick="cerrarModalAuth()" class="absolute top-3.5 right-3.5 text-slate-400 hover:text-slate-600 w-8 h-8 rounded-full bg-slate-100 flex items-center justify-center">
         <i class="fa-solid fa-xmark"></i>
       </button>
 
-      <div class="text-center mb-5">
-        <div class="w-12 h-12 rounded-2xl bg-slate-900 text-emerald-400 mx-auto flex items-center justify-center mb-3">
-          <i class="fa-solid fa-user-lock text-xl"></i>
+      <!-- Pestañas bien diferenciadas: Iniciar Sesión vs Crear Cuenta Nueva -->
+      <div id="auth-tabs-bar" class="grid grid-cols-2 gap-1.5 bg-slate-100 p-1 rounded-2xl mb-4 mt-1">
+        <button type="button" id="auth-tab-login" onclick="abrirModalAuth('login', pendienteIrACheckout)"
+                class="py-2 px-3 rounded-xl text-xs font-extrabold bg-caza-pizarra text-white shadow-xs transition-all flex items-center justify-center gap-1.5">
+          <i class="fa-solid fa-right-to-bracket"></i>
+          <span>Iniciar Sesión</span>
+        </button>
+        <button type="button" id="auth-tab-register" onclick="abrirModalAuth('register', pendienteIrACheckout)"
+                class="py-2 px-3 rounded-xl text-xs font-bold text-slate-600 hover:text-slate-900 transition-all flex items-center justify-center gap-1.5">
+          <i class="fa-solid fa-user-plus"></i>
+          <span>Crear Cuenta</span>
+        </button>
+      </div>
+
+      <div class="text-center mb-4">
+        <div id="auth-icon-box" class="w-11 h-11 rounded-2xl bg-slate-900 text-emerald-400 mx-auto flex items-center justify-center mb-2.5">
+          <i id="auth-icon" class="fa-solid fa-user-lock text-lg"></i>
         </div>
         <h3 id="auth-title" class="text-lg font-black text-caza-pizarra">Iniciar Sesión</h3>
-        <p id="auth-subtitle" class="text-xs text-slate-500 mt-1">Accede desde cualquier dispositivo a tu cuenta y Plan PRO</p>
+        <p id="auth-subtitle" class="text-xs text-slate-500 mt-0.5">Accede desde cualquier dispositivo a tu cuenta y Plan PRO</p>
       </div>
 
       <div id="auth-checkout-notice" class="hidden mb-4 p-3 rounded-xl bg-amber-50 border border-amber-200 text-[11px] text-amber-900 font-semibold leading-snug text-center">
@@ -1668,19 +1686,19 @@
 
       <div id="auth-oauth-block">
         <button type="button" onclick="iniciarSesionGoogle()"
-                class="w-full py-2.5 px-4 rounded-xl bg-white hover:bg-slate-50 text-slate-700 font-bold text-xs border border-slate-300 shadow-2xs transition-all flex items-center justify-center gap-2 mb-4">
+                class="w-full py-2.5 px-4 rounded-xl bg-white hover:bg-slate-50 text-slate-700 font-bold text-xs border border-slate-300 shadow-2xs transition-all flex items-center justify-center gap-2 mb-3.5">
           <svg class="w-4 h-4" viewBox="0 0 24 24"><path fill="#EA4335" d="M12 5c1.6 0 3 .6 4.1 1.6l3.1-3.1C17.3 1.7 14.8 1 12 1 7.4 1 3.5 3.6 1.6 7.4l3.7 2.8C6.2 7.2 8.9 5 12 5z"/><path fill="#4285F4" d="M23.5 12.3c0-.8-.1-1.6-.2-2.3H12v4.5h6.5c-.3 1.5-1.1 2.8-2.4 3.6l3.7 2.9c2.2-2 3.7-5 3.7-8.7z"/><path fill="#FBBC05" d="M5.3 14.8c-.2-.8-.4-1.6-.4-2.5s.2-1.7.4-2.5L1.6 7C.6 9 0 11.2 0 13.5s.6 4.5 1.6 6.5l3.7-2.8z"/><path fill="#34A853" d="M12 24c3.2 0 6-1.1 8-3l-3.7-2.9c-1.1.7-2.5 1.2-4.3 1.2-3.1 0-5.8-2.1-6.7-5l-3.7 2.8C3.5 21.4 7.4 24 12 24z"/></svg>
-          <span>Continuar con Google</span>
+          <span id="auth-google-label">Continuar con Google</span>
         </button>
 
-        <div class="relative flex py-1.5 items-center mb-3">
+        <div class="relative flex py-1 items-center mb-3">
           <div class="flex-grow border-t border-slate-200"></div>
           <span class="shrink mx-3 text-[10px] uppercase font-bold text-slate-400">o con tu correo</span>
           <div class="flex-grow border-t border-slate-200"></div>
         </div>
       </div>
 
-      <form id="auth-form" onsubmit="ejecutarAuth(event)" class="space-y-3.5">
+      <form id="auth-form" onsubmit="ejecutarAuth(event)" class="space-y-3">
         <div>
           <label class="block text-xs font-bold text-slate-700 mb-1">Correo Electrónico</label>
           <input type="email" id="auth-email" required placeholder="tu@email.com"
@@ -1689,18 +1707,45 @@
 
         <div id="auth-password-group">
           <div class="flex items-center justify-between mb-1">
-            <label class="block text-xs font-bold text-slate-700">Contraseña (mín. 6 caracteres)</label>
+            <label id="auth-password-label" class="block text-xs font-bold text-slate-700">Contraseña</label>
             <button type="button" id="auth-forgot-btn" onclick="activarModoRecuperacion()" class="text-[11px] font-semibold text-emerald-600 hover:underline">
               ¿Olvidaste tu contraseña?
             </button>
           </div>
           <div class="relative">
             <input type="password" id="auth-password" required minlength="6" placeholder="••••••••"
+                   oninput="actualizarChecklistPassword()"
                    class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2.5 pr-10 text-xs sm:text-sm focus:outline-none focus:border-emerald-500">
             <button type="button" onclick="toggleVerPassword('auth-password', this)" aria-label="Mostrar contraseña"
                     class="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 text-xs">
               <i class="fa-solid fa-eye"></i>
             </button>
+          </div>
+        </div>
+
+        <!-- Campo Confirmar Contraseña + Checklist de Seguridad (solo visible en Crear Cuenta) -->
+        <div id="auth-register-extra" class="hidden space-y-2.5">
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">Confirmar Contraseña</label>
+            <div class="relative">
+              <input type="password" id="auth-password-confirm" placeholder="Repite tu contraseña"
+                     oninput="actualizarChecklistPassword()"
+                     class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2.5 pr-10 text-xs sm:text-sm focus:outline-none focus:border-emerald-500">
+              <button type="button" onclick="toggleVerPassword('auth-password-confirm', this)" aria-label="Mostrar confirmación"
+                      class="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 text-xs">
+                <i class="fa-solid fa-eye"></i>
+              </button>
+            </div>
+          </div>
+
+          <div id="auth-password-rules" class="bg-slate-50 border border-slate-200 rounded-xl p-2.5 text-[11px] space-y-1">
+            <div class="font-bold text-slate-700 mb-1">Requisitos de seguridad:</div>
+            <div id="rule-len" class="text-slate-500 flex items-center gap-1.5"><span>○</span> Mínimo 8 caracteres</div>
+            <div id="rule-upper" class="text-slate-500 flex items-center gap-1.5"><span>○</span> Al menos 1 mayúscula (A-Z)</div>
+            <div id="rule-lower" class="text-slate-500 flex items-center gap-1.5"><span>○</span> Al menos 1 minúscula (a-z)</div>
+            <div id="rule-num" class="text-slate-500 flex items-center gap-1.5"><span>○</span> Al menos 1 número (0-9)</div>
+            <div id="rule-spec" class="text-slate-500 flex items-center gap-1.5"><span>○</span> Al menos 1 carácter especial (!@#$%...)</div>
+            <div id="rule-match" class="text-slate-500 flex items-center gap-1.5"><span>○</span> Las dos contraseñas coinciden</div>
           </div>
         </div>
 
@@ -1713,7 +1758,7 @@
 
         <button type="submit" id="auth-submit-btn"
                 class="w-full py-2.5 rounded-xl bg-caza-pizarra hover:bg-slate-800 text-white font-bold text-xs shadow-md transition-all">
-          Acceder
+          Acceder a mi Cuenta
         </button>
       </form>
 
@@ -2578,44 +2623,109 @@
       actualizarUIModalAuth();
     };
 
+    window.validarComplejidadPassword = function(pass) {
+      return {
+        len: pass.length >= 8,
+        upper: /[A-Z]/.test(pass),
+        lower: /[a-z]/.test(pass),
+        num: /\d/.test(pass),
+        spec: /[^A-Za-z0-9]/.test(pass)
+      };
+    };
+
+    window.actualizarChecklistPassword = function() {
+      if (modoAuth !== 'register') return;
+      const p1 = document.getElementById('auth-password')?.value || '';
+      const p2 = document.getElementById('auth-password-confirm')?.value || '';
+      const r = validarComplejidadPassword(p1);
+      const match = p1.length > 0 && p1 === p2;
+
+      const setRule = (id, ok, texto) => {
+        const el = document.getElementById(id);
+        if (!el) return;
+        el.className = ok
+          ? 'text-emerald-700 font-semibold flex items-center gap-1.5'
+          : 'text-slate-500 flex items-center gap-1.5';
+        el.innerHTML = `<span>${ok ? '✓' : '○'}</span> ${texto}`;
+      };
+
+      setRule('rule-len', r.len, 'Mínimo 8 caracteres');
+      setRule('rule-upper', r.upper, 'Al menos 1 mayúscula (A-Z)');
+      setRule('rule-lower', r.lower, 'Al menos 1 minúscula (a-z)');
+      setRule('rule-num', r.num, 'Al menos 1 número (0-9)');
+      setRule('rule-spec', r.spec, 'Al menos 1 carácter especial (!@#$%...)');
+      setRule('rule-match', match, 'Las dos contraseñas coinciden');
+    };
+
     function actualizarUIModalAuth() {
       const title = document.getElementById('auth-title');
       const subtitle = document.getElementById('auth-subtitle');
       const btn = document.getElementById('auth-submit-btn');
-      const toggleText = document.getElementById('auth-toggle-text');
-      const toggleBtn = document.getElementById('auth-toggle-btn');
       const passGroup = document.getElementById('auth-password-group');
       const passInput = document.getElementById('auth-password');
+      const passConfirm = document.getElementById('auth-password-confirm');
+      const regExtra = document.getElementById('auth-register-extra');
       const forgotBtn = document.getElementById('auth-forgot-btn');
       const oauthBlock = document.getElementById('auth-oauth-block');
+      const googleLbl = document.getElementById('auth-google-label');
+      const tabLogin = document.getElementById('auth-tab-login');
+      const tabRegister = document.getElementById('auth-tab-register');
+      const tabsBar = document.getElementById('auth-tabs-bar');
+      const iconBox = document.getElementById('auth-icon-box');
+      const iconEl = document.getElementById('auth-icon');
 
       if (modoAuth === 'recovery') {
         if (title) title.textContent = 'Recuperar Contraseña';
         if (subtitle) subtitle.textContent = 'Te enviaremos un enlace seguro a tu correo para restablecerla';
-        if (btn) btn.textContent = 'Enviar enlace de recuperación';
-        if (toggleText) toggleText.textContent = '¿Ya la recuerdas?';
-        if (toggleBtn) toggleBtn.textContent = 'Volver a iniciar sesión';
+        if (btn) {
+          btn.textContent = 'Enviar enlace de recuperación';
+          btn.className = 'w-full py-2.5 rounded-xl bg-amber-500 hover:bg-amber-600 text-slate-950 font-extrabold text-xs shadow-md transition-all';
+        }
+        if (iconBox) iconBox.className = 'w-11 h-11 rounded-2xl bg-amber-100 text-amber-700 mx-auto flex items-center justify-center mb-2.5';
+        if (iconEl) iconEl.className = 'fa-solid fa-key text-lg';
+        tabsBar?.classList.remove('hidden');
         passGroup?.classList.add('hidden');
+        regExtra?.classList.add('hidden');
         if (passInput) passInput.required = false;
+        if (passConfirm) passConfirm.required = false;
         oauthBlock?.classList.add('hidden');
       } else if (modoAuth === 'register') {
-        if (title) title.textContent = 'Crear Cuenta Gratis';
-        if (subtitle) subtitle.textContent = 'Accede desde cualquier dispositivo a tu cuenta y Plan PRO';
-        if (btn) btn.textContent = 'Registrarme y Continuar';
-        if (toggleText) toggleText.textContent = '¿Ya tienes cuenta?';
-        if (toggleBtn) toggleBtn.textContent = 'Inicia sesión';
+        if (title) title.textContent = 'Crear Cuenta Nueva';
+        if (subtitle) subtitle.textContent = 'Regístrate gratis para acceder desde PC y móvil';
+        if (btn) {
+          btn.textContent = 'Crear Mi Cuenta Gratis →';
+          btn.className = 'w-full py-2.5 rounded-xl bg-gradient-to-r from-caza-verde to-emerald-600 hover:from-emerald-600 hover:to-emerald-700 text-white font-extrabold text-xs shadow-md transition-all';
+        }
+        if (googleLbl) googleLbl.textContent = 'Registrarse con Google';
+        if (iconBox) iconBox.className = 'w-11 h-11 rounded-2xl bg-emerald-100 text-emerald-700 mx-auto flex items-center justify-center mb-2.5';
+        if (iconEl) iconEl.className = 'fa-solid fa-user-plus text-lg';
+        if (tabRegister) tabRegister.className = 'py-2 px-3 rounded-xl text-xs font-extrabold bg-emerald-500 text-slate-950 shadow-xs transition-all flex items-center justify-center gap-1.5';
+        if (tabLogin) tabLogin.className = 'py-2 px-3 rounded-xl text-xs font-bold text-slate-600 hover:text-slate-900 transition-all flex items-center justify-center gap-1.5';
+        tabsBar?.classList.remove('hidden');
         passGroup?.classList.remove('hidden');
+        regExtra?.classList.remove('hidden');
         if (passInput) passInput.required = true;
+        if (passConfirm) passConfirm.required = true;
         forgotBtn?.classList.add('hidden');
         oauthBlock?.classList.remove('hidden');
+        actualizarChecklistPassword();
       } else {
         if (title) title.textContent = 'Iniciar Sesión';
-        if (subtitle) subtitle.textContent = 'Accede desde cualquier dispositivo a tu cuenta y Plan PRO';
-        if (btn) btn.textContent = 'Acceder';
-        if (toggleText) toggleText.textContent = '¿No tienes cuenta?';
-        if (toggleBtn) toggleBtn.textContent = 'Regístrate gratis';
+        if (subtitle) subtitle.textContent = 'Entra con tu cuenta ya registrada';
+        if (btn) {
+          btn.textContent = 'Acceder a mi Cuenta';
+          btn.className = 'w-full py-2.5 rounded-xl bg-caza-pizarra hover:bg-slate-800 text-white font-bold text-xs shadow-md transition-all';
+        }
+        if (googleLbl) googleLbl.textContent = 'Iniciar sesión con Google';
+        if (iconBox) iconBox.className = 'w-11 h-11 rounded-2xl bg-slate-900 text-emerald-400 mx-auto flex items-center justify-center mb-2.5';
+        if (iconEl) iconEl.className = 'fa-solid fa-user-lock text-lg';
+        if (tabLogin) tabLogin.className = 'py-2 px-3 rounded-xl text-xs font-extrabold bg-caza-pizarra text-white shadow-xs transition-all flex items-center justify-center gap-1.5';
+        if (tabRegister) tabRegister.className = 'py-2 px-3 rounded-xl text-xs font-bold text-slate-600 hover:text-slate-900 transition-all flex items-center justify-center gap-1.5';
+        tabsBar?.classList.remove('hidden');
         passGroup?.classList.remove('hidden');
+        regExtra?.classList.add('hidden');
         if (passInput) passInput.required = true;
+        if (passConfirm) passConfirm.required = false;
         forgotBtn?.classList.remove('hidden');
         oauthBlock?.classList.remove('hidden');
       }
@@ -2676,6 +2786,15 @@
             infoBox.classList.remove('hidden');
           }
         } else if (modoAuth === 'register') {
+          const passwordConfirm = document.getElementById('auth-password-confirm')?.value || '';
+          const comp = validarComplejidadPassword(password);
+          if (!comp.len || !comp.upper || !comp.lower || !comp.num || !comp.spec) {
+            throw new Error('La contraseña debe tener al menos 8 caracteres, mayúscula, minúscula, número y carácter especial.');
+          }
+          if (password !== passwordConfirm) {
+            throw new Error('Las dos contraseñas no coinciden. Revísalas por favor.');
+          }
+
           ultimoEmailRegistro = email;
           const { data, error } = await supabaseClient.auth.signUp({
             email,
@@ -2809,10 +2928,18 @@
     window.cambiarPasswordUsuario = async function(event) {
       event.preventDefault();
       if (!supabaseClient) return;
-      const newPass = document.getElementById('new-pass-input')?.value;
+      const newPass = document.getElementById('new-pass-input')?.value || '';
       const feedback = document.getElementById('change-pass-feedback');
       const btn = document.getElementById('change-pass-btn');
-      if (!newPass || newPass.length < 6) return;
+      const comp = validarComplejidadPassword(newPass);
+      if (!comp.len || !comp.upper || !comp.lower || !comp.num || !comp.spec) {
+        if (feedback) {
+          feedback.textContent = 'Debe tener mínimo 8 caracteres, mayúscula, minúscula, número y carácter especial.';
+          feedback.className = 'text-xs p-2.5 rounded-xl border bg-rose-50 text-rose-700 border-rose-200';
+          feedback.classList.remove('hidden');
+        }
+        return;
+      }
 
       btn.disabled = true;
       btn.textContent = 'Guardando...';
