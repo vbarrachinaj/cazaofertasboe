@@ -118,12 +118,12 @@
   <!-- 1. CABECERA RESPONSIVE: IDENTIDAD CAZAOFERTASBOE + MENÚ DESKTOP & MÓVIL -->
   <!-- ========================================================================= -->
   <header class="bg-white/95 backdrop-blur-md border-b border-caza-borde sticky top-0 z-50 shadow-xs">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="flex items-center justify-between h-16">
+    <div class="max-w-7xl mx-auto px-3 sm:px-5 lg:px-6">
+      <div class="flex items-center justify-between h-14 gap-2">
         
-        <!-- Logo SVG Propio CazaOfertasBOE -->
-        <a href="#inicio" class="flex items-center gap-2.5 sm:gap-3 group focus:outline-none">
-          <div class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-gradient-to-br from-caza-pizarra to-caza-slate p-2 flex items-center justify-center shadow-md group-hover:scale-105 transition-transform">
+        <!-- Logo Compacto CazaOfertasBOE -->
+        <a href="#inicio" class="flex items-center gap-2 group focus:outline-none shrink-0">
+          <div class="w-8 h-8 rounded-xl bg-gradient-to-br from-caza-pizarra to-caza-slate p-1.5 flex items-center justify-center shadow-sm group-hover:scale-105 transition-transform">
             <svg class="w-full h-full" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
               <circle cx="18" cy="18" r="14" stroke="#334155" stroke-width="1.8"/>
               <circle cx="18" cy="18" r="9" stroke="#059669" stroke-width="1.2" stroke-dasharray="2.5 2.5"/>
@@ -132,101 +132,93 @@
               <circle cx="18" cy="19" r="2.5" fill="#FFFFFF"/>
             </svg>
           </div>
-          <div>
-            <div class="flex items-center gap-1.5">
-              <span class="text-lg sm:text-xl font-black text-caza-pizarra tracking-tight">Caza<span class="text-caza-verde font-extrabold">Ofertas</span><span class="text-amber-500 font-black">BOE</span></span>
-              <span class="bg-emerald-100 text-emerald-800 text-[9px] sm:text-[10px] font-bold px-1.5 py-0.5 rounded-full uppercase tracking-wider">Verificado</span>
-            </div>
-            <p class="text-[10px] sm:text-[11px] text-slate-500 font-medium hidden md:block">El radar de ofertas públicas del BOE y manual oficial de compra</p>
+          <div class="flex items-center gap-1.5 whitespace-nowrap">
+            <span class="text-base sm:text-lg font-black text-caza-pizarra tracking-tight">Caza<span class="text-caza-verde font-extrabold">Ofertas</span><span class="text-amber-500 font-black">BOE</span></span>
+            <span class="hidden 2xl:inline-flex bg-emerald-100 text-emerald-800 text-[9px] font-bold px-1.5 py-0.5 rounded-full uppercase tracking-wider">Verificado</span>
           </div>
         </a>
 
-        <!-- Selector Principal de Apartado + Menú Contextual Desktop -->
-        <div class="hidden xl:flex items-center gap-2">
-          <div class="inline-flex bg-slate-100 p-1 rounded-xl border border-slate-200">
+        <!-- Selector Principal de Apartado + Menú Contextual Desktop (1 sola línea limpia) -->
+        <div class="hidden xl:flex items-center gap-2 min-w-0">
+          <div class="inline-flex bg-slate-100 p-0.5 rounded-xl border border-slate-200 shrink-0">
             <button type="button" id="nav-tab-subastas" onclick="cambiarModoRadar('subastas')"
-                    class="px-3 py-1.5 rounded-lg text-xs font-extrabold bg-caza-pizarra text-white shadow-xs transition-all flex items-center gap-1.5">
+                    class="px-2.5 py-1 rounded-lg text-[11px] font-extrabold bg-caza-pizarra text-white shadow-xs transition-all flex items-center gap-1 whitespace-nowrap">
               <span>🏠 Subastas</span>
             </button>
             <button type="button" id="nav-tab-empleos" onclick="cambiarModoRadar('empleos')"
-                    class="px-3 py-1.5 rounded-lg text-xs font-bold text-slate-600 hover:text-slate-900 transition-all flex items-center gap-1.5">
+                    class="px-2.5 py-1 rounded-lg text-[11px] font-bold text-slate-600 hover:text-slate-900 transition-all flex items-center gap-1 whitespace-nowrap">
               <span>💼 Oposiciones</span>
-              <span id="count-empleos-total" class="px-1.5 py-0.2 rounded-full text-[10px] bg-amber-500 text-slate-950 font-black">0</span>
+              <span id="count-empleos-total" class="px-1.5 py-0.2 rounded-full text-[9px] bg-amber-500 text-slate-950 font-black">0</span>
             </button>
           </div>
 
-          <nav id="nav-links-subastas" class="flex items-center space-x-1 text-xs font-semibold text-slate-600">
-            <a href="#mapa-radar" class="px-2.5 py-1.5 rounded-xl hover:text-emerald-700 hover:bg-slate-100 transition">🎯 Mapa</a>
-            <a href="#fases" class="px-2.5 py-1.5 rounded-xl hover:text-emerald-700 hover:bg-slate-100 transition">🚀 6 Pasos</a>
-            <a href="#calculadora" class="px-2.5 py-1.5 rounded-xl hover:text-emerald-700 hover:bg-slate-100 transition">🧮 Gastos</a>
-            <a href="#riesgos" class="px-2.5 py-1.5 rounded-xl hover:text-emerald-700 hover:bg-slate-100 transition">🛡️ Riesgos</a>
-            <a href="#faq" class="px-2.5 py-1.5 rounded-xl bg-emerald-50 text-emerald-700 border border-emerald-200 hover:bg-emerald-100 transition">FAQ 36</a>
+          <nav id="nav-links-subastas" class="flex items-center gap-0.5 text-[11px] font-semibold text-slate-600 whitespace-nowrap">
+            <a href="#mapa-radar" class="px-2 py-1 rounded-lg hover:text-emerald-700 hover:bg-slate-100 transition">Mapa</a>
+            <a href="#fases" class="px-2 py-1 rounded-lg hover:text-emerald-700 hover:bg-slate-100 transition">6 Pasos</a>
+            <a href="#calculadora" class="px-2 py-1 rounded-lg hover:text-emerald-700 hover:bg-slate-100 transition">Gastos</a>
+            <a href="#riesgos" class="px-2 py-1 rounded-lg hover:text-emerald-700 hover:bg-slate-100 transition">Riesgos</a>
+            <a href="#faq" class="px-2 py-1 rounded-lg bg-emerald-50 text-emerald-700 border border-emerald-200 hover:bg-emerald-100 transition font-bold">FAQ 36</a>
           </nav>
 
-          <nav id="nav-links-empleos" class="hidden flex items-center space-x-1 text-xs font-semibold text-slate-600">
-            <a href="#seccion-empleos" class="px-2.5 py-1.5 rounded-xl hover:text-emerald-700 hover:bg-slate-100 transition">💼 Plazas</a>
-            <a href="#opo-requisitos" class="px-2.5 py-1.5 rounded-xl hover:text-emerald-700 hover:bg-slate-100 transition">📋 Requisitos</a>
-            <a href="#opo-fases" class="px-2.5 py-1.5 rounded-xl hover:text-emerald-700 hover:bg-slate-100 transition">🚀 Presentarse</a>
-            <a href="#opo-calculadora" class="px-2.5 py-1.5 rounded-xl hover:text-emerald-700 hover:bg-slate-100 transition">🧮 Tasas</a>
-            <a href="#opo-faq" class="px-2.5 py-1.5 rounded-xl bg-amber-50 text-amber-800 border border-amber-200 hover:bg-amber-100 transition">FAQ Opos</a>
+          <nav id="nav-links-empleos" class="hidden flex items-center gap-0.5 text-[11px] font-semibold text-slate-600 whitespace-nowrap">
+            <a href="#seccion-empleos" class="px-2 py-1 rounded-lg hover:text-emerald-700 hover:bg-slate-100 transition">Plazas</a>
+            <a href="#opo-requisitos" class="px-2 py-1 rounded-lg hover:text-emerald-700 hover:bg-slate-100 transition">Requisitos</a>
+            <a href="#opo-fases" class="px-2 py-1 rounded-lg hover:text-emerald-700 hover:bg-slate-100 transition">Presentarse</a>
+            <a href="#opo-calculadora" class="px-2 py-1 rounded-lg hover:text-emerald-700 hover:bg-slate-100 transition">Tasas</a>
+            <a href="#opo-faq" class="px-2 py-1 rounded-lg bg-amber-50 text-amber-800 border border-amber-200 hover:bg-amber-100 transition font-bold">FAQ Opos</a>
           </nav>
 
-          <button type="button" onclick="abrirModalContacto()" class="px-2.5 py-1.5 rounded-xl text-xs font-semibold text-slate-600 hover:text-emerald-700 hover:bg-slate-100 transition flex items-center gap-1">
-            <span>📩 Contacto</span>
+          <button type="button" onclick="abrirModalContacto()" class="px-2 py-1 rounded-lg text-[11px] font-semibold text-slate-600 hover:text-emerald-700 hover:bg-slate-100 transition whitespace-nowrap">
+            📩 Contacto
           </button>
         </div>
 
-        <!-- Acciones Cabecera: Acceso PRO + Login + Hamburger Móvil -->
-        <div class="flex items-center gap-1.5 sm:gap-2.5">
-          
-          <div class="hidden md:inline-flex items-center gap-1.5 bg-emerald-50 text-emerald-800 text-xs font-semibold px-2.5 py-1.5 rounded-xl border border-emerald-200">
-            <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
-            <span>BOE Oficial 2026</span>
-          </div>
+        <!-- Acciones Cabecera Compactas: Login + Registro + PRO + Hamburger -->
+        <div class="flex items-center gap-1.5 shrink-0">
 
           <!-- Controles de Usuario Supabase Auth -->
-          <div id="auth-container" class="flex items-center gap-1.5 sm:gap-2">
+          <div id="auth-container" class="flex items-center gap-1.5">
             <button onclick="abrirModalAuth('login')" 
-                    class="text-xs font-semibold text-slate-600 hover:text-slate-900 px-2 sm:px-2.5 py-1.5 sm:py-2 rounded-xl hover:bg-slate-100 transition-colors">
-              Iniciar Sesión
+                    class="text-[11px] sm:text-xs font-semibold text-slate-700 hover:text-slate-950 px-2.5 py-1.5 rounded-lg hover:bg-slate-100 transition-colors whitespace-nowrap">
+              Entrar
             </button>
             <button onclick="abrirModalAuth('register')" 
-                    class="hidden sm:inline-flex text-xs font-bold text-emerald-700 bg-emerald-50 hover:bg-emerald-100 border border-emerald-200 px-2.5 py-1.5 rounded-xl transition-colors">
-              Crear Cuenta
+                    class="hidden sm:inline-flex text-[11px] sm:text-xs font-bold text-emerald-700 bg-emerald-50 hover:bg-emerald-100 border border-emerald-200 px-2.5 py-1.5 rounded-lg transition-colors whitespace-nowrap">
+              Crear cuenta
             </button>
             <button onclick="abrirModalCheckout()" 
-                    class="btn-acceso-pro bg-gradient-to-r from-caza-verde to-emerald-600 hover:from-emerald-600 hover:to-emerald-700 text-white text-xs font-bold px-3 py-1.5 sm:px-3.5 sm:py-2 rounded-xl shadow-sm hover:shadow transition-all flex items-center gap-1.5">
-              <i class="fa-solid fa-crosshairs text-amber-300 text-xs"></i>
-              <span>Acceso PRO <span class="hidden sm:inline">(5,99 €/mes)</span></span>
+                    class="btn-acceso-pro bg-gradient-to-r from-caza-verde to-emerald-600 hover:from-emerald-600 hover:to-emerald-700 text-white text-[11px] sm:text-xs font-extrabold px-2.5 sm:px-3 py-1.5 rounded-lg shadow-xs hover:shadow transition-all flex items-center gap-1 whitespace-nowrap">
+              <i class="fa-solid fa-crosshairs text-amber-300 text-[10px]"></i>
+              <span>PRO <span class="hidden md:inline">· 5,99 €/mes</span></span>
             </button>
-            <div id="btn-pro-activo" class="hidden items-center gap-1.5 px-3 py-1.5 rounded-xl bg-gradient-to-r from-amber-400 to-amber-500 text-slate-950 font-black text-xs shadow-sm">
+            <div id="btn-pro-activo" class="hidden items-center gap-1 px-2.5 py-1.5 rounded-lg bg-gradient-to-r from-amber-400 to-amber-500 text-slate-950 font-black text-[11px] shadow-xs whitespace-nowrap">
               <i class="fa-solid fa-crown text-amber-900"></i>
-              <span>Plan PRO Activo</span>
+              <span>PRO</span>
             </div>
           </div>
 
           <!-- Usuario Autenticado -->
-          <div id="user-profile-bar" class="hidden items-center gap-1.5 sm:gap-2">
+          <div id="user-profile-bar" class="hidden items-center gap-1">
             <button type="button" onclick="abrirModalMiCuenta()" title="Mi Cuenta y Suscripción"
-                    class="flex items-center gap-2 px-2.5 py-1.5 rounded-xl hover:bg-slate-100 transition text-right">
-              <div class="hidden sm:block">
-                <div id="user-email-display" class="text-xs font-bold text-slate-900">usuario@ejemplo.com</div>
-                <div id="user-status-display" class="text-[10px] text-emerald-600 font-semibold flex items-center justify-end gap-1">
+                    class="flex items-center gap-1.5 px-2 py-1 rounded-lg hover:bg-slate-100 transition text-right">
+              <div class="hidden sm:block max-w-[140px]">
+                <div id="user-email-display" class="text-[11px] font-bold text-slate-900 truncate">usuario@ejemplo.com</div>
+                <div id="user-status-display" class="text-[9px] text-emerald-600 font-semibold flex items-center justify-end gap-1 whitespace-nowrap">
                   <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span> Suscriptor PRO
                 </div>
               </div>
-              <span class="sm:hidden text-xs font-bold text-slate-800">Mi Cuenta</span>
+              <span class="sm:hidden text-[11px] font-bold text-slate-800 whitespace-nowrap">Cuenta</span>
               <i class="fa-solid fa-circle-user text-slate-600 text-base"></i>
             </button>
             <button onclick="cerrarSesion()" title="Cerrar sesión" 
-                    class="p-2 text-slate-400 hover:text-rose-600 rounded-xl hover:bg-slate-100 transition-colors">
-              <i class="fa-solid fa-arrow-right-from-bracket"></i>
+                    class="p-1.5 text-slate-400 hover:text-rose-600 rounded-lg hover:bg-slate-100 transition-colors">
+              <i class="fa-solid fa-arrow-right-from-bracket text-xs"></i>
             </button>
           </div>
 
           <!-- Botón Menú Móvil Hamburger (visible en móvil y tablet < xl) -->
           <button id="btn-mobile-menu" onclick="toggleMenuMovil()" 
-                  class="xl:hidden p-2 rounded-xl text-slate-600 hover:text-slate-900 hover:bg-slate-100 focus:outline-none"
+                  class="xl:hidden p-1.5 rounded-lg text-slate-600 hover:text-slate-900 hover:bg-slate-100 focus:outline-none"
                   aria-label="Abrir menú">
             <i class="fa-solid fa-bars text-lg" id="icon-mobile-menu"></i>
           </button>
@@ -1738,14 +1730,13 @@
             </div>
           </div>
 
-          <div id="auth-password-rules" class="bg-slate-50 border border-slate-200 rounded-xl p-2.5 text-[11px] space-y-1">
-            <div class="font-bold text-slate-700 mb-1">Requisitos de seguridad:</div>
-            <div id="rule-len" class="text-slate-500 flex items-center gap-1.5"><span>○</span> Mínimo 8 caracteres</div>
-            <div id="rule-upper" class="text-slate-500 flex items-center gap-1.5"><span>○</span> Al menos 1 mayúscula (A-Z)</div>
-            <div id="rule-lower" class="text-slate-500 flex items-center gap-1.5"><span>○</span> Al menos 1 minúscula (a-z)</div>
-            <div id="rule-num" class="text-slate-500 flex items-center gap-1.5"><span>○</span> Al menos 1 número (0-9)</div>
-            <div id="rule-spec" class="text-slate-500 flex items-center gap-1.5"><span>○</span> Al menos 1 carácter especial (!@#$%...)</div>
-            <div id="rule-match" class="text-slate-500 flex items-center gap-1.5"><span>○</span> Las dos contraseñas coinciden</div>
+          <div id="auth-password-rules" class="bg-slate-50 border border-slate-200 rounded-xl p-2 text-[10px] grid grid-cols-2 gap-x-2 gap-y-1">
+            <div id="rule-len" class="text-slate-500 flex items-center gap-1"><span>○</span> Mín. 8 caracteres</div>
+            <div id="rule-upper" class="text-slate-500 flex items-center gap-1"><span>○</span> 1 mayúscula</div>
+            <div id="rule-lower" class="text-slate-500 flex items-center gap-1"><span>○</span> 1 minúscula</div>
+            <div id="rule-num" class="text-slate-500 flex items-center gap-1"><span>○</span> 1 número</div>
+            <div id="rule-spec" class="text-slate-500 flex items-center gap-1"><span>○</span> 1 símbolo (!@#$)</div>
+            <div id="rule-match" class="text-slate-500 flex items-center gap-1"><span>○</span> Coinciden</div>
           </div>
         </div>
 
@@ -2649,12 +2640,12 @@
         el.innerHTML = `<span>${ok ? '✓' : '○'}</span> ${texto}`;
       };
 
-      setRule('rule-len', r.len, 'Mínimo 8 caracteres');
-      setRule('rule-upper', r.upper, 'Al menos 1 mayúscula (A-Z)');
-      setRule('rule-lower', r.lower, 'Al menos 1 minúscula (a-z)');
-      setRule('rule-num', r.num, 'Al menos 1 número (0-9)');
-      setRule('rule-spec', r.spec, 'Al menos 1 carácter especial (!@#$%...)');
-      setRule('rule-match', match, 'Las dos contraseñas coinciden');
+      setRule('rule-len', r.len, 'Mín. 8 caracteres');
+      setRule('rule-upper', r.upper, '1 mayúscula');
+      setRule('rule-lower', r.lower, '1 minúscula');
+      setRule('rule-num', r.num, '1 número');
+      setRule('rule-spec', r.spec, '1 símbolo (!@#$)');
+      setRule('rule-match', match, 'Coinciden');
     };
 
     function actualizarUIModalAuth() {
@@ -3185,8 +3176,8 @@
         navLinksSub?.classList.add('hidden');
         navLinksEmp?.classList.remove('hidden');
 
-        if (navTabEmp) navTabEmp.className = 'px-3 py-1.5 rounded-lg text-xs font-extrabold bg-amber-500 text-slate-950 shadow-xs transition-all flex items-center gap-1.5';
-        if (navTabSub) navTabSub.className = 'px-3 py-1.5 rounded-lg text-xs font-bold text-slate-600 hover:text-slate-900 transition-all flex items-center gap-1.5';
+        if (navTabEmp) navTabEmp.className = 'px-2.5 py-1 rounded-lg text-[11px] font-extrabold bg-amber-500 text-slate-950 shadow-xs transition-all flex items-center gap-1 whitespace-nowrap';
+        if (navTabSub) navTabSub.className = 'px-2.5 py-1 rounded-lg text-[11px] font-bold text-slate-600 hover:text-slate-900 transition-all flex items-center gap-1 whitespace-nowrap';
         if (movTabEmp) movTabEmp.className = 'px-2.5 py-1 rounded-md text-[11px] font-extrabold bg-amber-500 text-slate-950 transition';
         if (movTabSub) movTabSub.className = 'px-2.5 py-1 rounded-md text-[11px] font-bold text-slate-300 transition';
 
@@ -3197,8 +3188,8 @@
         navLinksEmp?.classList.add('hidden');
         navLinksSub?.classList.remove('hidden');
 
-        if (navTabSub) navTabSub.className = 'px-3 py-1.5 rounded-lg text-xs font-extrabold bg-caza-pizarra text-white shadow-xs transition-all flex items-center gap-1.5';
-        if (navTabEmp) navTabEmp.className = 'px-3 py-1.5 rounded-lg text-xs font-bold text-slate-600 hover:text-slate-900 transition-all flex items-center gap-1.5';
+        if (navTabSub) navTabSub.className = 'px-2.5 py-1 rounded-lg text-[11px] font-extrabold bg-caza-pizarra text-white shadow-xs transition-all flex items-center gap-1 whitespace-nowrap';
+        if (navTabEmp) navTabEmp.className = 'px-2.5 py-1 rounded-lg text-[11px] font-bold text-slate-600 hover:text-slate-900 transition-all flex items-center gap-1 whitespace-nowrap';
         if (movTabSub) movTabSub.className = 'px-2.5 py-1 rounded-md text-[11px] font-extrabold bg-emerald-500 text-slate-950 transition';
         if (movTabEmp) movTabEmp.className = 'px-2.5 py-1 rounded-md text-[11px] font-bold text-slate-300 transition';
 
