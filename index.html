@@ -2179,9 +2179,13 @@
           titulo = localidad ? `${tipoTexto} en ${localidad}` : (provincia ? `${tipoTexto} en ${provincia}` : `${tipoTexto} en subasta pública`);
         }
 
+        const idRaw = s.id || s.IdSubastaLote || s.IdSubasta || `SUB-${idx}`;
+        const idSubMatch = String(s.id_subasta || s.IdSubasta || idRaw).match(/(SUB-[A-Z0-9]+-\d{4}-[A-Z0-9]+)/i);
+        const idSubLimpio = idSubMatch ? idSubMatch[1].toUpperCase() : '';
+
         return {
-          id: s.id || s.IdSubastaLote || s.IdSubasta || `SUB-${idx}`,
-          idSub: s.id_subasta || s.IdSubasta || '',
+          id: idRaw,
+          idSub: idSubLimpio,
           titulo: titulo,
           categoria: catNormalizada,
           tipoTexto: tipoTexto,
@@ -2449,7 +2453,7 @@
     }
 
     // --- 5. MODALES Y DETALLES VIP ---
-    function abrirModalDetalle(id) {
+    async function abrirModalDetalle(id) {
       const s = todasLasSubastas.find(item => item.id === id);
       if (!s) return;
 
@@ -2458,6 +2462,45 @@
 
       const tasacionFmt = s.tasacion > 0 ? s.tasacion.toLocaleString('es-ES') + ' €' : 'Sin fijar';
       const depositoFmt = s.deposito > 0 ? s.deposito.toLocaleString('es-ES') + ' €' : '5% legal';
+
+      let vip = null;
+      if (window.suscripcionActiva && supabaseClient) {
+        try {
+          const { data } = await supabaseClient.from('subastas_vip').select('*').eq('id', s.id).maybeSingle();
+          if (data) vip = data;
+        } catch {}
+      }
+
+      let idSubFinal = s.idSub || '';
+      if (!idSubFinal && vip?.url_boe) {
+        const mUrl = String(vip.url_boe).match(/idSub=(SUB-[A-Z0-9]+-\d{4}-[A-Z0-9]+)/i);
+        if (mUrl) idSubFinal = mUrl[1].toUpperCase();
+      }
+      if (!idSubFinal && s.id) {
+        const mId = String(s.id).match(/(SUB-[A-Z0-9]+-\d{4}-[A-Z0-9]+)/i);
+        if (mId) idSubFinal = mId[1].toUpperCase();
+      }
+
+      const urlBoeFinal = idSubFinal
+        ? `https://subastas.boe.es/detalleSubasta.php?idSub=${encodeURIComponent(idSubFinal)}&ver=1`
+        : (vip?.url_boe ? vip.url_boe.replace('subastas.boe.es/./', 'subastas.boe.es/') : 'https://subastas.boe.es/subastas_ava.php');
+
+      const latFinal = vip?.lat_exacta ?? s.lat;
+      const lngFinal = vip?.lng_exacta ?? s.lng;
+      const urlStreetViewFinal = vip?.url_street_view || `https://maps.google.com/?q=${latFinal},${lngFinal}`;
+      const direccionVipHtml = vip?.direccion_exacta
+        ? `<div class="p-2.5 bg-slate-50 rounded-xl border border-slate-200 text-slate-800">
+             <strong>Dirección exacta:</strong> ${vip.direccion_exacta}${vip.codigo_postal ? ' (' + vip.codigo_postal + ')' : ''}
+           </div>`
+        : '';
+      const catastroVipHtml = vip?.referencia_catastral
+        ? `<div class="p-2.5 bg-emerald-50 rounded-xl border border-emerald-200 text-emerald-900 flex items-center justify-between gap-2">
+             <span><strong>Referencia Catastral:</strong> ${vip.referencia_catastral}</span>
+             ${vip.url_catastro ? `<a href="${vip.url_catastro}" target="_blank" rel="noopener" class="underline font-bold shrink-0">Ver Catastro ↗</a>` : ''}
+           </div>`
+        : `<div class="p-2.5 bg-emerald-50 rounded-xl border border-emerald-200 text-emerald-900">
+             <strong>Referencia Catastral:</strong> Disponible en la ficha oficial del BOE (pestaña Bienes).
+           </div>`;
 
       contenedor.innerHTML = `
         <div class="flex items-center gap-2 mb-3">
@@ -2497,16 +2540,15 @@
 
           ${window.suscripcionActiva ? `
             <div class="space-y-2 text-xs">
-              <div class="p-2.5 bg-emerald-50 rounded-xl border border-emerald-200 text-emerald-900">
-                <strong>Referencia Catastral:</strong> Disponible en ficha de Catastro vinculada.
-              </div>
+              ${direccionVipHtml}
+              ${catastroVipHtml}
               <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 pt-2">
-                <a href="${s.idSub ? 'https://subastas.boe.es/detalleSubasta.php?idSub=' + s.idSub + '&ver=1' : '#'}" target="_blank" 
-                   class="py-2.5 px-3 rounded-xl bg-caza-pizarra text-white text-center font-bold text-xs flex items-center justify-center gap-1.5">
+                <a href="${urlBoeFinal}" target="_blank" rel="noopener"
+                   class="py-2.5 px-3 rounded-xl bg-caza-pizarra hover:bg-slate-800 text-white text-center font-bold text-xs flex items-center justify-center gap-1.5 transition">
                   <i class="fa-solid fa-file-contract text-amber-400"></i> Ver en Portal BOE
                 </a>
-                <a href="https://maps.google.com/?q=${s.lat},${s.lng}" target="_blank"
-                   class="py-2.5 px-3 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-center font-bold text-xs flex items-center justify-center gap-1.5">
+                <a href="${urlStreetViewFinal}" target="_blank" rel="noopener"
+                   class="py-2.5 px-3 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-center font-bold text-xs flex items-center justify-center gap-1.5 transition">
                   <i class="fa-solid fa-street-view text-emerald-600"></i> Google Street View
                 </a>
               </div>
